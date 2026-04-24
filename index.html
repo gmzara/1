@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,4 88,26 88,70 50,92 12,70 12,26' fill='%237c3aed'/><text y='66' x='50' font-size='32' font-weight='900' fill='white' text-anchor='middle' font-family='system-ui,sans-serif'>GZ</text></svg>">
+<title>Game Zone Area — Mourad's Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Bebas+Neue&family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   GLOBAL
+═══════════════════════════════════════════ */
+:root {
+  --black: #121212;
+  --black2: #1a1a1a;
+  --black3: #202020;
+  --black4: #2a2a2a;
+  --white: #fff;
+  --gray1: #f5f5f5;
+  --gray2: #aaa;
+  --gray3: #666;
+  --eg-blue: #0074e4;
+  --eg-green: #00c74b;
+  --am-bg: #0d0d11;
+  --am-red: #ff375f;
+  --am-card: #1c1c1f;
+  --am-border: rgba(255,255,255,0.08);
+  --about-bg: #030308;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#0a0a0a;}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:#555;}
+
+/* ═══════════════════════════════════════════
+   HEADER — Epic Games Style
+═══════════════════════════════════════════ */
+#header{
+  position:fixed;top:0;left:0;right:0;
+  height:56px;
+  background:rgba(18,18,18,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;
+  padding:0 20px;gap:0;z-index:2000;
+}
+.hdr-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;flex-shrink:0;padding-right:24px;
+  border-right:1px solid rgba(255,255,255,0.1);
+}
+.hdr-logo-icon{
+  width:34px;height:34px;background:var(--white);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.hdr-logo-text{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;
+  line-height:1;color:var(--white);
+}
+.hdr-logo-sub{font-size:9px;color:var(--gray2);letter-spacing:2px;text-transform:uppercase;font-family:'Barlow',sans-serif;}
+.hdr-nav{
+  display:flex;align-items:center;gap:0;margin-left:4px;
+}
+.hdr-nav a{
+  padding:0 16px;height:56px;display:flex;align-items:center;
+  font-size:14px;font-weight:500;color:var(--gray2);
+  text-decoration:none;letter-spacing:0.2px;
+  border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;cursor:pointer;
+}
+.hdr-nav a:hover,.hdr-nav a.active{color:var(--white);border-bottom-color:var(--white);}
+.hdr-right{
+  margin-left:auto;display:flex;align-items:center;gap:10px;
+}
+.js-badge{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 12px;border-radius:4px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.04);
+  cursor:pointer;transition:all .2s;
+  font-size:12px;font-weight:600;color:var(--gray2);
+}
+.js-badge:hover{background:rgba(255,255,255,0.08);}
+.js-dot{width:7px;height:7px;border-radius:50%;background:#00c74b;flex-shrink:0;}
+.js-dot.off{background:#e03434;}
+@keyframes js-pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.js-dot:not(.off){animation:js-pulse 2s infinite;}
+.btn-hdr{
+  padding:8px 18px;border-radius:4px;font-family:'Barlow',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .2s;
+}
+.btn-hdr-ghost{background:transparent;border:1px solid rgba(255,255,255,0.3);color:var(--white);}
+.btn-hdr-ghost:hover{background:rgba(255,255,255,0.08);}
+.btn-hdr-primary{background:var(--eg-blue);border:none;color:var(--white);}
+.btn-hdr-primary:hover{background:#0066cc;}
+
+/* ═══════════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════════ */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+.page-pad{padding-top:56px;}
+
+/* ═══════════════════════════════════════════
+   PAGE 1 — HOME / EPIC GAMES STYLE
+═══════════════════════════════════════════ */
+#page-home{background:var(--black);}
+
+/* HERO */
+.eg-hero{
+  position:relative;width:100%;height:calc(100vh - 56px);max-height:580px;
+  overflow:hidden;flex-shrink:0;
+}
+.eg-hero-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:brightness(0.6);
+  transition:filter .4s;
+}
+.eg-hero.loaded .eg-hero-img{filter:brightness(0.65);}
+.eg-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(18,18,18,.9) 0%,rgba(18,18,18,.4) 40%,transparent 70%);
+}
+.eg-hero-overlay2{
+  position:absolute;bottom:0;left:0;right:0;height:200px;
+  background:linear-gradient(to top,#121212 0%,transparent 100%);
+}
+.eg-hero-content{
+  position:absolute;bottom:60px;left:40px;max-width:520px;
+}
+.eg-hero-tag{
+  display:inline-block;background:var(--eg-blue);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 10px;border-radius:3px;margin-bottom:14px;
+}
+.eg-hero-title{
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,7vw,80px);
+  line-height:1;letter-spacing:1px;color:var(--white);
+  text-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+.eg-hero-desc{
+  font-size:15px;color:rgba(255,255,255,.75);
+  margin-top:12px;line-height:1.6;max-width:400px;
+}
+.eg-hero-btns{display:flex;gap:10px;margin-top:22px;}
+.eg-btn-main{
+  padding:13px 32px;background:var(--eg-blue);border:none;
+  border-radius:4px;color:#fff;font-family:'Barlow',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.eg-btn-main:hover{background:#0063cc;transform:translateY(-1px);}
+.eg-btn-wish{
+  padding:13px 32px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:4px;color:#fff;font-family:'Barlow',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.eg-btn-wish:hover{background:rgba(255,255,255,.18);}
+.hero-nav-dots{
+  position:absolute;bottom:24px;left:40px;display:flex;gap:8px;
+}
+.hero-dot{
+  width:32px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);
+  cursor:pointer;transition:background .2s;
+}
+.hero-dot.active{background:var(--white);}
+
+/* EG SECTIONS */
+.eg-section{padding:24px 32px;}
+.eg-section-head{
+  display:flex;align-items:baseline;gap:16px;margin-bottom:18px;
+}
+.eg-section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;
+  color:var(--white);
+}
+.eg-section-sub{font-size:13px;color:var(--gray2);}
+.eg-section-link{
+  margin-left:auto;font-size:13px;color:var(--eg-blue);
+  cursor:pointer;text-decoration:none;font-weight:600;
+}
+.eg-section-link:hover{text-decoration:underline;}
+
+/* GAME CARDS */
+.eg-games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;
+}
+.eg-card{
+  border-radius:6px;overflow:hidden;cursor:pointer;
+  background:var(--black2);position:relative;
+  transition:transform .25s,box-shadow .25s;
+}
+.eg-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);
+}
+.eg-card-img-wrap{
+  position:relative;width:100%;
+  padding-bottom:133.33%;/* 3:4 ratio */
+  background:var(--black3);overflow:hidden;
+}
+.eg-card-img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;transition:transform .4s;
+}
+.eg-card:hover .eg-card-img{transform:scale(1.04);}
+.eg-card-badge{
+  position:absolute;top:8px;left:8px;
+  padding:3px 8px;border-radius:3px;
+  font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  background:var(--eg-green);color:#000;
+}
+.eg-card-badge.sale{background:#f9a602;color:#000;}
+.eg-card-badge.new{background:var(--eg-blue);color:#fff;}
+.eg-card-hover-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.2) 50%,transparent 100%);
+  opacity:0;transition:opacity .25s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:8px;
+}
+.eg-card:hover .eg-card-hover-overlay{opacity:1;}
+.eg-card-hover-desc{font-size:11.5px;color:rgba(255,255,255,.8);line-height:1.5;}
+.eg-card-hover-stats{display:flex;gap:10px;}
+.eg-card-hover-stat{font-size:11px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:3px;}
+.eg-card-hover-actions{display:flex;gap:6px;margin-top:2px;}
+.eg-btn-get{
+  flex:1;padding:9px;border:none;border-radius:4px;
+  background:var(--eg-blue);color:#fff;
+  font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:background .2s;
+}
+.eg-btn-get:hover{background:#0063cc;}
+.eg-btn-save{
+  padding:9px 12px;border:1px solid rgba(255,255,255,.25);
+  border-radius:4px;background:transparent;color:#fff;
+  font-size:14px;cursor:pointer;transition:all .2s;
+}
+.eg-btn-save:hover{background:rgba(255,255,255,.1);}
+.eg-card-info{padding:10px 10px 12px;}
+.eg-card-name{
+  font-size:14px;font-weight:600;color:var(--white);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.eg-card-price{font-size:13px;color:var(--gray2);margin-top:3px;font-family:'JetBrains Mono',monospace;}
+.eg-card-price .free{color:var(--eg-green);font-weight:700;}
+.eg-card-price .sale-price{color:var(--white);}
+.eg-card-price .orig-price{text-decoration:line-through;color:var(--gray3);font-size:11px;margin-left:4px;}
+
+/* PLACEHOLDER FOR USER'S GAME HTML */
+#user-games-inject{/* Paste your Epic Games HTML here — wrap each game in .eg-card structure */}
+
+/* FREE GAMES HIGHLIGHT */
+.eg-free-row{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px;
+}
+.eg-free-card{
+  display:flex;align-items:center;gap:14px;
+  padding:14px;border-radius:6px;background:var(--black2);
+  border:1px solid rgba(255,255,255,.06);cursor:pointer;
+  transition:all .25s;
+}
+.eg-free-card:hover{background:var(--black3);border-color:rgba(255,255,255,.15);}
+.eg-free-card-img{
+  width:80px;height:106px;object-fit:cover;border-radius:4px;flex-shrink:0;
+  background:var(--black3);
+}
+.eg-free-card-info{flex:1;min-width:0;}
+.eg-free-card-name{font-size:15px;font-weight:700;color:var(--white);}
+.eg-free-card-genre{font-size:12px;color:var(--gray2);margin-top:2px;}
+.eg-free-card-badge{
+  display:inline-block;margin-top:8px;
+  background:var(--eg-green);color:#000;
+  font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 2 — MUSIC / APPLE MUSIC STYLE
+═══════════════════════════════════════════ */
+#page-music{
+  background:var(--am-bg);
+  min-height:100vh;
+}
+#page-music.active{
+  display:flex!important;flex-direction:column;
+}
+.am-layout{
+  display:flex;flex:1;padding-top:56px;padding-bottom:90px;
+}
+/* SIDEBAR */
+.am-sidebar{
+  width:220px;flex-shrink:0;
+  background:rgba(0,0,0,.3);
+  border-right:1px solid var(--am-border);
+  padding:24px 0;
+  position:sticky;top:56px;height:calc(100vh - 56px);
+  overflow-y:auto;
+}
+.am-sidebar-group{margin-bottom:8px;}
+.am-sidebar-label{
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.35);
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:8px 20px 6px;
+}
+.am-sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 20px;cursor:pointer;
+  font-size:14px;font-weight:500;color:rgba(255,255,255,.7);
+  border-radius:0;transition:all .15s;
+}
+.am-sidebar-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.am-sidebar-item.active{color:var(--am-red);}
+.am-sidebar-item svg{width:16px;height:16px;opacity:.7;}
+.am-sidebar-divider{height:1px;background:var(--am-border);margin:8px 16px;}
+
+/* MAIN */
+.am-main{
+  flex:1;overflow-y:auto;padding:32px 32px 0;
+}
+.am-hero-section{
+  width:100%;border-radius:16px;overflow:hidden;
+  position:relative;margin-bottom:32px;
+  height:280px;
+}
+.am-hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a0a2e,#16213e,#0f3460,#533483);
+  animation:am-hero-shift 8s ease-in-out infinite alternate;
+}
+@keyframes am-hero-shift{
+  0%{filter:hue-rotate(0deg) brightness(1);}
+  100%{filter:hue-rotate(30deg) brightness(1.1);}
+}
+.am-hero-content{
+  position:relative;z-index:1;
+  height:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px 28px 28px;
+  background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%);
+}
+.am-hero-tag{
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.6);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;
+}
+.am-hero-title{
+  font-family:'Sora',sans-serif;font-size:42px;font-weight:800;
+  color:var(--white);line-height:1.1;
+}
+.am-hero-sub{font-size:14px;color:rgba(255,255,255,.65);margin-top:6px;}
+.am-hero-btns{display:flex;gap:10px;margin-top:16px;}
+.am-btn-play{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 24px;border-radius:100px;
+  background:var(--am-red);border:none;color:#fff;
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.am-btn-play:hover{background:#e0294d;transform:scale(1.02);}
+.am-btn-shuffle{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 24px;border-radius:100px;
+  background:rgba(255,255,255,.12);border:none;color:#fff;
+  font-family:'Sora',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.am-btn-shuffle:hover{background:rgba(255,255,255,.2);}
+
+/* SECTION HEADERS */
+.am-sec-head{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.am-sec-title{
+  font-family:'Sora',sans-serif;font-size:22px;font-weight:800;
+  color:var(--white);
+}
+.am-sec-more{
+  font-size:13px;color:var(--am-red);cursor:pointer;font-weight:600;
+}
+.am-sec-more:hover{text-decoration:underline;}
+
+/* ALBUM GRID */
+.am-album-scroll{
+  display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;
+  scrollbar-width:none;
+}
+.am-album-scroll::-webkit-scrollbar{display:none;}
+.am-album-card{
+  flex-shrink:0;width:160px;cursor:pointer;
+  transition:transform .2s;
+}
+.am-album-card:hover{transform:scale(1.03);}
+.am-album-art{
+  width:160px;height:160px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+.am-album-art::after{
+  content:'▶';
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.5);color:#fff;font-size:28px;
+  opacity:0;transition:opacity .2s;
+}
+.am-album-card:hover .am-album-art::after{opacity:1;}
+.am-album-name{font-size:13px;font-weight:600;color:var(--white);margin-top:8px;text-align:center;}
+.am-album-artist{font-size:12px;color:rgba(255,255,255,.5);text-align:center;}
+
+/* TRACK LIST */
+.am-tracklist{border-radius:10px;overflow:hidden;background:var(--am-card);margin-bottom:32px;}
+.am-track-head{
+  display:grid;grid-template-columns:40px 1fr 120px 80px 50px;
+  padding:10px 16px;border-bottom:1px solid var(--am-border);
+  font-size:12px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:1px;
+  text-transform:uppercase;
+}
+.am-track{
+  display:grid;grid-template-columns:40px 1fr 120px 80px 50px;
+  padding:10px 16px;align-items:center;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  transition:background .15s;
+}
+.am-track:hover{background:rgba(255,255,255,.05);}
+.am-track.playing{background:rgba(255,55,95,.07);}
+.am-track-num{
+  font-family:'JetBrains Mono',monospace;font-size:14px;
+  color:rgba(255,255,255,.3);text-align:center;
+}
+.am-track.playing .am-track-num{color:var(--am-red);}
+.am-track-info{display:flex;align-items:center;gap:10px;min-width:0;}
+.am-track-art{
+  width:38px;height:38px;border-radius:5px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.am-track-name{font-size:14px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.am-track.playing .am-track-name{color:var(--am-red);}
+.am-track-artist{font-size:12px;color:rgba(255,255,255,.45);}
+.am-track-album{font-size:13px;color:rgba(255,255,255,.4);}
+.am-track-dur{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,.35);}
+.am-track-like{font-size:15px;cursor:pointer;text-align:center;opacity:.3;transition:opacity .2s;}
+.am-track-like:hover,.am-track-like.liked{opacity:1;}
+
+/* PLAYER BAR */
+.am-player{
+  position:fixed;bottom:0;left:0;right:0;height:90px;
+  background:rgba(28,28,31,0.97);
+  backdrop-filter:blur(40px);
+  border-top:1px solid var(--am-border);
+  display:flex;align-items:center;padding:0 24px;
+  gap:20px;z-index:1000;
+  box-shadow:0 -8px 40px rgba(0,0,0,.4);
+}
+.player-track{display:flex;align-items:center;gap:12px;width:260px;flex-shrink:0;}
+.player-art{
+  width:52px;height:52px;border-radius:7px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+.player-track-name{font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.player-track-artist{font-size:12px;color:rgba(255,255,255,.5);}
+.player-like{font-size:18px;cursor:pointer;opacity:.4;transition:opacity .2s;flex-shrink:0;}
+.player-like:hover,.player-like.liked{opacity:1;}
+.player-controls{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.player-btns{display:flex;align-items:center;gap:18px;}
+.player-btn{
+  background:none;border:none;color:rgba(255,255,255,.6);
+  font-size:18px;cursor:pointer;transition:all .2s;padding:4px;
+}
+.player-btn:hover{color:#fff;transform:scale(1.1);}
+.player-btn.main{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;color:#000;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.player-btn.main:hover{transform:scale(1.08);}
+.player-progress{width:100%;max-width:600px;display:flex;align-items:center;gap:10px;}
+.player-time{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.35);}
+.player-bar{flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:2px;cursor:pointer;position:relative;}
+.player-fill{height:100%;background:var(--white);border-radius:2px;transition:width .5s linear;position:relative;}
+.player-fill::after{
+  content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);
+  width:10px;height:10px;border-radius:50%;background:#fff;
+  opacity:0;transition:opacity .2s;
+}
+.player-bar:hover .player-fill::after{opacity:1;}
+.player-vol{display:flex;align-items:center;gap:8px;width:140px;flex-shrink:0;}
+.vol-icon{font-size:14px;color:rgba(255,255,255,.5);}
+.vol-bar{flex:1;height:3px;background:rgba(255,255,255,.15);border-radius:2px;cursor:pointer;}
+.vol-fill{height:100%;background:rgba(255,255,255,.5);border-radius:2px;width:75%;}
+.player-hidden{display:none;}
+/* Player visible only on music page */
+#page-music:not(.active) ~ .am-player{display:none!important;}
+
+/* ═══════════════════════════════════════════
+   PAGE 3 — ADS
+═══════════════════════════════════════════ */
+#page-ads{background:#0e0e0e;padding-top:56px;}
+.ads-hero-banner{
+  width:100%;height:200px;
+  background:linear-gradient(135deg,#0a0a1a,#1a0808,#0a1a0a);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  position:relative;overflow:hidden;
+}
+.ads-hero-banner::before{
+  content:'📢';font-size:120px;
+  position:absolute;right:-20px;top:-20px;opacity:.06;
+}
+.ads-hero-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;color:#fff;}
+.ads-hero-sub{font-size:15px;color:rgba(255,255,255,.45);margin-top:4px;}
+.ads-container{max-width:720px;margin:0 auto;padding:32px 24px 80px;}
+.ad-post{
+  background:#161616;border-radius:12px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);margin-bottom:24px;
+  transition:border-color .2s;
+}
+.ad-post:hover{border-color:rgba(255,255,255,.14);}
+.ad-post-header{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+.ad-post-avatar{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;flex-shrink:0;
+}
+.ad-post-author{font-size:14px;font-weight:700;color:#fff;}
+.ad-post-time{font-size:12px;color:rgba(255,255,255,.35);}
+.ad-tag-chip{
+  margin-left:auto;font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;padding:3px 10px;border-radius:100px;
+}
+.chip-hot{background:rgba(255,60,0,.2);color:#ff6030;border:1px solid rgba(255,60,0,.3);}
+.chip-new{background:rgba(0,200,80,.15);color:#00c850;border:1px solid rgba(0,200,80,.3);}
+.chip-info{background:rgba(0,120,255,.15);color:#4da6ff;border:1px solid rgba(0,120,255,.3);}
+.chip-event{background:rgba(180,0,255,.15);color:#c060ff;border:1px solid rgba(180,0,255,.3);}
+.ad-post-media{
+  width:100%;height:260px;object-fit:cover;display:block;
+  background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+}
+.ad-post-body{padding:18px 16px 0;}
+.ad-post-title{font-size:20px;font-weight:800;color:#fff;line-height:1.3;}
+.ad-post-text{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;margin-top:8px;}
+.ad-post-actions{
+  display:flex;align-items:center;gap:0;padding:12px 6px 6px;
+  border-top:1px solid rgba(255,255,255,.06);margin-top:14px;
+}
+.ad-action{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:8px;
+  background:none;border:none;color:rgba(255,255,255,.45);
+  font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.ad-action:hover{background:rgba(255,255,255,.06);color:#fff;}
+.ad-action.liked{color:#ff375f;}
+
+/* ═══════════════════════════════════════════
+   PAGE 4 — ABOUT (SPACE / UNIVERSE THEME)
+═══════════════════════════════════════════ */
+#page-about{
+  background:var(--about-bg);
+  position:relative;
+}
+canvas#stars{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  z-index:0;pointer-events:none;
+  display:none;
+}
+#page-about.active canvas#stars{display:block;}
+.about-content{position:relative;z-index:1;padding-top:56px;min-height:100vh;}
+
+/* CINEMATIC INTRO */
+.about-intro{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:80px 24px;position:relative;
+}
+.orbit-system{
+  position:relative;width:300px;height:300px;margin:0 auto 48px;
+  flex-shrink:0;
+}
+.planet-core{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#4a90e2,#1a3a8a,#050520);
+  box-shadow:0 0 40px rgba(74,144,226,.5),0 0 80px rgba(74,144,226,.2);
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+}
+.orbit-ring{
+  position:absolute;top:50%;left:50%;
+  border-radius:50%;border:1px solid rgba(255,255,255,.1);
+  transform:translate(-50%,-50%) rotateX(70deg);
+}
+.orbit-ring-1{width:160px;height:160px;}
+.orbit-ring-2{width:220px;height:220px;}
+.orbit-ring-3{width:290px;height:290px;}
+.satellite{
+  position:absolute;width:20px;height:20px;border-radius:50%;
+  top:50%;left:50%;
+  font-size:14px;display:flex;align-items:center;justify-content:center;
+}
+.sat-1{animation:orbit1 4s linear infinite;}
+.sat-2{animation:orbit2 7s linear infinite;}
+.sat-3{animation:orbit3 11s linear infinite;}
+.sat-4{animation:orbit4 15s linear infinite;}
+@keyframes orbit1{
+  0%{transform:rotate(0deg) translateX(80px) rotate(0deg);}
+  100%{transform:rotate(360deg) translateX(80px) rotate(-360deg);}
+}
+@keyframes orbit2{
+  0%{transform:rotate(60deg) translateX(110px) rotate(-60deg);}
+  100%{transform:rotate(420deg) translateX(110px) rotate(-420deg);}
+}
+@keyframes orbit3{
+  0%{transform:rotate(120deg) translateX(145px) rotate(-120deg);}
+  100%{transform:rotate(480deg) translateX(145px) rotate(-480deg);}
+}
+@keyframes orbit4{
+  0%{transform:rotate(200deg) translateX(145px) rotate(-200deg);}
+  100%{transform:rotate(560deg) translateX(145px) rotate(-560deg);}
+}
+.about-main-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,10vw,100px);
+  letter-spacing:4px;
+  background:linear-gradient(135deg,#fff 0%,#7ec8e3 40%,#c060ff 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+  filter:drop-shadow(0 0 40px rgba(126,200,227,.3));
+}
+.about-tagline{
+  font-size:16px;color:rgba(255,255,255,.45);
+  letter-spacing:4px;text-transform:uppercase;margin-top:12px;
+}
+.about-scroll-hint{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,.25);font-size:12px;letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-arrow{font-size:20px;animation:bounce-arrow 2s ease-in-out infinite;}
+@keyframes bounce-arrow{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+/* TIMELINE */
+.about-timeline{padding:80px 24px;max-width:800px;margin:0 auto;}
+.timeline-title{
+  font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:2px;
+  color:#fff;text-align:center;margin-bottom:60px;
+}
+.timeline-line{
+  position:relative;
+  border-left:2px solid rgba(255,255,255,.1);
+  margin-left:24px;
+  padding-left:40px;
+}
+.timeline-line::before{
+  content:'';position:absolute;left:-1px;top:0;bottom:0;
+  border-left:2px solid transparent;
+  background:linear-gradient(to bottom,#7ec8e3,#c060ff,#4a90e2) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:destination-out;mask-composite:exclude;
+}
+.timeline-item{
+  position:relative;margin-bottom:48px;
+  opacity:0;transform:translateX(30px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.timeline-item.visible{opacity:1;transform:none;}
+.timeline-dot{
+  position:absolute;left:-52px;top:6px;
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,#7ec8e3,#4a90e2);
+  box-shadow:0 0 16px rgba(126,200,227,.5);
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.timeline-year{
+  font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;
+  color:#7ec8e3;
+}
+.timeline-event{
+  font-size:17px;font-weight:700;color:#fff;margin-top:4px;
+}
+.timeline-desc{font-size:14px;color:rgba(255,255,255,.5);line-height:1.7;margin-top:6px;}
+
+/* STATS COUNTER */
+.about-stats{
+  padding:60px 24px;
+  background:rgba(255,255,255,.015);
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.about-stats-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:40px;max-width:900px;margin:0 auto;text-align:center;
+}
+.about-stat-item{}
+.about-stat-num{
+  font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;
+  color:transparent;
+  background:linear-gradient(135deg,#7ec8e3,#c060ff);
+  -webkit-background-clip:text;background-clip:text;
+  line-height:1;
+}
+.about-stat-label{font-size:14px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
+
+/* STORY BOX */
+.about-story{
+  max-width:800px;margin:0 auto;padding:60px 24px;
+}
+.story-glass{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;padding:44px;
+  position:relative;overflow:hidden;
+}
+.story-glass::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#7ec8e3,#c060ff,#4a90e2,transparent);
+}
+.story-heading{
+  font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;
+  color:#7ec8e3;margin-bottom:20px;
+}
+.story-p{
+  font-size:16px;line-height:1.9;color:rgba(255,255,255,.75);
+}
+.story-p .hl{color:#7ec8e3;font-weight:700;}
+.story-p .hlp{color:#c060ff;font-weight:700;}
+.story-p .hlg{color:#4de87f;font-weight:700;}
+
+/* TEAM */
+.about-team{max-width:900px;margin:0 auto;padding:60px 24px;}
+.about-section-title{
+  font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:2px;
+  color:#fff;margin-bottom:32px;text-align:center;
+}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+.team-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;padding:28px 20px;text-align:center;
+  transition:all .3s;cursor:default;
+  transform-style:preserve-3d;
+}
+.team-card:hover{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(126,200,227,.3);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(126,200,227,.1);
+}
+.team-avatar{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  border:2px solid rgba(255,255,255,.1);
+}
+.team-name{font-size:16px;font-weight:800;color:#fff;}
+.team-role{font-size:12px;color:rgba(255,255,255,.4);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;}
+.team-desc{font-size:13px;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.6;}
+
+/* LOCATIONS */
+.about-locations{max-width:900px;margin:0 auto;padding:60px 24px;}
+.location-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.location-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;overflow:hidden;
+  transition:all .3s;
+}
+.location-card:hover{
+  border-color:rgba(126,200,227,.3);
+  box-shadow:0 16px 50px rgba(0,0,0,.4);
+  transform:translateY(-4px);
+}
+.location-map-area{
+  height:160px;
+  position:relative;overflow:hidden;
+}
+/* Hide OSM attribution bar by making iframe taller and clipping */
+.location-map-area iframe{
+  width:100%;
+  height:calc(100% + 35px);/* extra 35px hides attribution row */
+  border:none;display:block;
+  margin-top:0;
+  filter:invert(90%) hue-rotate(180deg) saturate(0.7) brightness(0.9);
+  pointer-events:none;
+}
+.loc-map-pin-overlay{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-130%);
+  font-size:28px;pointer-events:none;z-index:10;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.9));
+  animation:pin-float 2.5s ease-in-out infinite;
+}
+@keyframes pin-float{0%,100%{transform:translate(-50%,-130%);}50%{transform:translate(-50%,-150%);}}
+.location-info{padding:16px 18px;}
+.location-name{font-size:14px;font-weight:800;color:#fff;}
+.location-addr{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;margin-top:4px;}
+.location-status{display:flex;align-items:center;gap:6px;margin-top:10px;}
+.loc-dot{width:7px;height:7px;border-radius:50%;background:#4de87f;animation:js-pulse 2s infinite;}
+.location-status-text{font-size:12px;color:#4de87f;font-weight:700;}
+.loc-map-btn{
+  display:block;width:100%;padding:10px;border:none;
+  background:rgba(126,200,227,.08);
+  border-top:1px solid rgba(255,255,255,.06);
+  color:#7ec8e3;font-family:'Barlow',sans-serif;font-size:12px;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:background .2s;
+}
+.loc-map-btn:hover{background:rgba(126,200,227,.16);}
+
+/* CONTACT */
+.about-contact{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+.contact-glass{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:20px;padding:36px;display:flex;gap:40px;flex-wrap:wrap;
+}
+.contact-email{
+  display:flex;align-items:center;gap:12px;
+  color:rgba(255,255,255,.7);font-size:14px;font-weight:600;
+}
+.contact-email a{color:#7ec8e3;text-decoration:none;}
+.contact-email a:hover{text-decoration:underline;}
+.contact-socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:0;}
+.social-btn{
+  display:flex;align-items:center;gap:10px;padding:11px 22px;
+  border-radius:10px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.04);cursor:pointer;
+  font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;
+  text-decoration:none;color:rgba(255,255,255,.7);transition:all .3s;
+}
+.social-btn:hover{transform:translateY(-2px);}
+.social-btn.tg:hover{border-color:#2aabee;color:#2aabee;background:rgba(42,171,238,.08);}
+.social-btn.dc:hover{border-color:#5865f2;color:#5865f2;background:rgba(88,101,242,.08);}
+.social-btn.ig:hover{border-color:#e1306c;color:#e1306c;background:rgba(225,48,108,.08);}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:#0a0a0a;
+  border-top:1px solid rgba(255,255,255,.07);
+  padding:28px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:14px;
+  position:relative;z-index:1;
+}
+.footer-brand{
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:#fff;
+}
+.footer-sub{font-size:12px;color:rgba(255,255,255,.3);margin-top:2px;}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{
+  font-size:12px;color:rgba(255,255,255,.3);
+  text-decoration:none;letter-spacing:.5px;transition:color .2s;
+}
+.footer-links a:hover{color:#fff;}
+
+/* ═══════════════════════════════════════════
+   FLOATING BUTTONS
+═══════════════════════════════════════════ */
+.float-music-btn{
+  position:fixed;bottom:24px;left:24px;z-index:1500;
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(14,14,20,.95);
+  border:2px solid rgba(255,255,255,.12);
+  color:#fff;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,box-shadow .3s;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.float-music-btn:hover{background:rgba(255,55,95,.15);border-color:rgba(255,55,95,.5);}
+.float-music-btn.on{
+  border-color:var(--am-red);
+  box-shadow:0 0 0 4px rgba(255,55,95,.15),0 0 30px rgba(255,55,95,.4);
+}
+.float-music-btn.on::before{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(255,55,95,.5);
+  animation:beat-ring 0.469s ease-out infinite;/* 128bpm */
+}
+.float-music-btn.on::after{
+  content:'';position:absolute;inset:-10px;border-radius:50%;
+  border:1px solid rgba(255,55,95,.2);
+  animation:beat-ring 0.469s ease-out infinite .235s;
+}
+@keyframes beat-ring{
+  0%{transform:scale(1);opacity:.8;}
+  100%{transform:scale(1.5);opacity:0;}
+}
+@keyframes music-pop{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+
+/* CHAT */
+#chatWin{
+  position:fixed;bottom:24px;right:24px;
+  width:330px;height:430px;z-index:1500;
+  background:rgba(16,16,20,.97);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  display:flex;flex-direction:column;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  transform-origin:bottom right;
+  transition:transform .3s cubic-bezier(0.34,1.56,.64,1),opacity .3s;
+}
+#chatWin.hidden{transform:scale(0);opacity:0;pointer-events:none;}
+#chatWin.minimized{height:50px;overflow:hidden;}
+.chat-hdr{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);
+  cursor:move;flex-shrink:0;
+}
+.chat-live-dot{
+  width:7px;height:7px;border-radius:50%;background:#ff375f;
+  box-shadow:0 0 8px #ff375f;animation:js-pulse 1.5s infinite;
+}
+.chat-title{
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.8);
+  font-family:'Barlow',sans-serif;letter-spacing:.5px;flex:1;
+}
+.chat-online{font-size:11px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace;}
+.chat-ctrls{display:flex;gap:5px;}
+.chat-btn{
+  width:20px;height:20px;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;font-size:10px;
+  cursor:pointer;transition:opacity .2s;
+}
+.chat-btn-min{background:rgba(255,193,0,.3);color:#ffc100;}
+.chat-btn-cls{background:rgba(255,55,95,.3);color:#ff375f;}
+.chat-btn:hover{opacity:.7;}
+.chat-msgs{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:2px;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px;}
+.cm{
+  padding:5px 8px;border-radius:6px;font-size:12.5px;line-height:1.5;
+  border-left:2px solid transparent;
+  animation:cm-in .25s ease both;
+}
+@keyframes cm-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.cm:hover{background:rgba(255,255,255,.04);}
+.cm.cm-sys{border-left-color:#4a90e2;background:rgba(74,144,226,.04);}
+.cm.cm-ad{border-left-color:#f9a602;background:rgba(249,166,2,.04);}
+.cu{font-weight:700;font-family:'JetBrains Mono',monospace;font-size:11px;}
+.cu-1{color:#ff6b6b;} .cu-2{color:#ffd166;} .cu-3{color:#06d6a0;}
+.cu-4{color:#a29bfe;} .cu-5{color:#fd79a8;}
+.cu-sys{color:#4a90e2;} .cu-ad{color:#f9a602;}
+.cm-mention{color:#4a90e2;font-weight:700;}
+.chat-inp-wrap{
+  padding:8px;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:6px;
+}
+.chat-inp{
+  flex:1;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:8px;
+  padding:8px 10px;color:#fff;font-size:13px;
+  font-family:'Barlow',sans-serif;outline:none;
+}
+.chat-inp:focus{border-color:rgba(255,55,95,.4);}
+.chat-send-btn{
+  padding:8px 12px;border-radius:8px;border:none;
+  background:var(--am-red);color:#fff;font-size:13px;font-weight:700;cursor:pointer;
+}
+.chat-toggle{
+  position:fixed;bottom:24px;right:84px;z-index:1500;
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(255,55,95,.85);border:none;
+  color:#fff;font-size:20px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(255,55,95,.4);
+  transition:all .3s;display:flex;align-items:center;justify-content:center;
+}
+.chat-toggle:hover{background:#e0294d;transform:scale(1.06);}
+
+/* TOAST */
+#toast{
+  position:fixed;top:70px;left:50%;
+  transform:translateX(-50%) translateY(-10px);
+  padding:10px 22px;border-radius:8px;
+  background:rgba(20,20,26,.98);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;font-size:13px;font-weight:600;
+  z-index:9999;opacity:0;pointer-events:none;
+  transition:all .35s;white-space:nowrap;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:768px){
+  .hdr-nav a{padding:0 10px;font-size:12px;}
+  .hdr-logo-text{font-size:14px;}
+  .js-badge span:last-child{display:none;}
+  .eg-hero-content{left:20px;bottom:40px;}
+  .eg-hero{max-height:420px;}
+  .eg-section{padding:16px;}
+  .am-sidebar{display:none;}
+  .am-main{padding:16px;}
+  .about-stats-grid{grid-template-columns:repeat(2,1fr);}
+  #chatWin{width:calc(100vw - 32px);right:16px;}
+  footer{flex-direction:column;text-align:center;}
+  .eg-games-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header id="header">
+  <a class="hdr-logo" onclick="nav('home')">
+    <div class="hdr-logo-icon">🎮</div>
+    <div>
+      <div class="hdr-logo-text">GAME ZONE AREA</div>
+      <div class="hdr-logo-sub">Mourad's Projects</div>
+    </div>
+  </a>
+  <nav class="hdr-nav">
+    <a id="n-home" class="active" onclick="nav('home')">Home</a>
+    <a id="n-music" onclick="nav('music')">Music</a>
+    <a id="n-ads" onclick="nav('ads')">Ads</a>
+    <a id="n-about" onclick="nav('about')">About</a>
+  </nav>
+  <div class="hdr-right">
+    <button class="js-badge" onclick="toggleJS()">
+      <div class="js-dot" id="jsDot"></div>
+      <span id="jsLabel">Connected · Wireless</span>
+    </button>
+    <button class="btn-hdr btn-hdr-ghost" onclick="toast('🔐 Login coming soon!')">Log In</button>
+    <button class="btn-hdr btn-hdr-primary" onclick="toast('🚀 Sign Up coming soon!')">Sign Up</button>
+  </div>
+</header>
+
+<!-- ═══════════════════ PAGE 1: HOME ═══════════════════ -->
+<div class="page active page-pad" id="page-home">
+
+  <!-- HERO BANNER -->
+  <div class="eg-hero" id="heroSection">
+    <img class="eg-hero-img" id="heroImg" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_616x353.jpg" alt="Featured Game"
+      onerror="this.style.display='none';document.getElementById('heroFallback').style.display='flex'">
+    <div id="heroFallback" style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#0a0a2e 0%,#1a0832 50%,#0a1f0a 100%);"></div>
+    <div class="eg-hero-overlay"></div>
+    <div class="eg-hero-overlay2"></div>
+    <div class="eg-hero-content" id="heroContent">
+      <div class="eg-hero-tag" id="heroTag">✦ FEATURED — FREE THIS WEEK</div>
+      <div class="eg-hero-title" id="heroTitle">ELDEN RING</div>
+      <div class="eg-hero-desc" id="heroDesc">Venture forth into the Lands Between. A vast world awaits, filled with dungeons, ruins, and terrifying enemies. Crafted in collaboration with George R.R. Martin.</div>
+      <div class="eg-hero-btns">
+        <button class="eg-btn-main" onclick="toast('🎮 Launching Elden Ring...')">GET NOW</button>
+        <button class="eg-btn-wish" onclick="toast('💙 Added to wishlist!')">♡ Wishlist</button>
+      </div>
+    </div>
+    <div class="hero-nav-dots" id="heroDots"></div>
+  </div>
+
+  <!-- FREE GAMES THIS WEEK -->
+  <div class="eg-section">
+    <div class="eg-section-head">
+      <div class="eg-section-title">FREE GAMES THIS WEEK</div>
+      <a class="eg-section-link" onclick="toast('🎁 All free games loaded!')">See All →</a>
+    </div>
+    <div class="eg-free-row" id="freeGamesRow"></div>
+  </div>
+
+  <!-- TOP SELLERS -->
+  <div class="eg-section">
+    <div class="eg-section-head">
+      <div class="eg-section-title">TOP SELLERS</div>
+      <div class="eg-section-sub" id="liveCount">Loading...</div>
+      <a class="eg-section-link" onclick="toast('📊 Full chart loaded!')">See All →</a>
+    </div>
+    <div class="eg-games-grid" id="topSellersGrid"></div>
+  </div>
+
+  <!-- NEW RELEASES -->
+  <div class="eg-section" style="padding-bottom:60px;">
+    <div class="eg-section-head">
+      <div class="eg-section-title">NEW RELEASES</div>
+      <a class="eg-section-link" onclick="toast('🆕 New games loaded!')">See All →</a>
+    </div>
+    <div class="eg-games-grid" id="newReleasesGrid"></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ PAGE 2: MUSIC ═══════════════════ -->
+<div class="page" id="page-music">
+  <div class="am-layout">
+    <!-- SIDEBAR -->
+    <nav class="am-sidebar">
+      <div class="am-sidebar-group">
+        <div class="am-sidebar-label">Library</div>
+        <div class="am-sidebar-item active" onclick="amFilter('all')">🎵 Gaming Tracks</div>
+        <div class="am-sidebar-item" onclick="amFilter('liked')">❤️ Liked Songs</div>
+        <div class="am-sidebar-item" onclick="toast('📻 Radio loading...')">📻 Radio</div>
+      </div>
+      <div class="am-sidebar-divider"></div>
+      <div class="am-sidebar-group">
+        <div class="am-sidebar-label">Playlists</div>
+        <div class="am-sidebar-item" onclick="toast('⚔️ Loading playlist...')">⚔️ Battle Zone</div>
+        <div class="am-sidebar-item" onclick="toast('🌙 Loading playlist...')">🌙 Chill Dungeon</div>
+        <div class="am-sidebar-item" onclick="toast('🚀 Loading playlist...')">🚀 Cyber Race</div>
+        <div class="am-sidebar-item" onclick="toast('🔥 Loading playlist...')">🔥 Boss Fight</div>
+        <div class="am-sidebar-item" onclick="toast('✨ Loading playlist...')">✨ Epic Moments</div>
+      </div>
+      <div class="am-sidebar-divider"></div>
+      <div class="am-sidebar-group">
+        <div class="am-sidebar-label">Artists</div>
+        <div class="am-sidebar-item" onclick="toast('🎤 DJ Kael selected')">🎤 DJ Kael</div>
+        <div class="am-sidebar-item" onclick="toast('🎤 SynthWave selected')">🎤 SynthWave</div>
+        <div class="am-sidebar-item" onclick="toast('🎤 NightCore X selected')">🎤 NightCore X</div>
+        <div class="am-sidebar-item" onclick="toast('🎤 BeatForge selected')">🎤 BeatForge</div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="am-main" id="amMain">
+      <!-- HERO -->
+      <div class="am-hero-section">
+        <div class="am-hero-bg"></div>
+        <div class="am-hero-content">
+          <div class="am-hero-tag">Music Zone Area · Mourad's Projects</div>
+          <div class="am-hero-title">Gaming Soundscapes</div>
+          <div class="am-hero-sub">40 exclusive tracks — Electronic, Synthwave & Epic Gaming Music</div>
+          <div class="am-hero-btns">
+            <button class="am-btn-play" onclick="playTrackIdx(0)">▶ Play All</button>
+            <button class="am-btn-shuffle" onclick="shufflePlay()">⇄ Shuffle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED ALBUMS / PLAYLISTS -->
+      <div style="margin-bottom:32px;">
+        <div class="am-sec-head">
+          <div class="am-sec-title">Featured Playlists</div>
+          <div class="am-sec-more">See All</div>
+        </div>
+        <div class="am-album-scroll" id="amAlbums"></div>
+      </div>
+
+      <!-- FULL TRACK LIST -->
+      <div style="margin-bottom:20px;">
+        <div class="am-sec-head">
+          <div class="am-sec-title">All Tracks</div>
+          <div class="am-sec-more" id="amTrackCount">40 songs</div>
+        </div>
+        <div class="am-tracklist">
+          <div class="am-track-head">
+            <div>#</div><div>Title</div>
+            <div>Artist</div><div>Duration</div><div>♡</div>
+          </div>
+          <div id="amTracklist"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PLAYER BAR -->
+  <div class="am-player" id="amPlayer">
+    <div class="player-track">
+      <div class="player-art" id="playerArt" style="background:linear-gradient(135deg,#1a0832,#0f3460)">🎵</div>
+      <div>
+        <div class="player-track-name" id="playerName">Select a track</div>
+        <div class="player-track-artist" id="playerArtist">Game Zone Area Music</div>
+      </div>
+      <div class="player-like" id="playerLike" onclick="togglePlayerLike()">♡</div>
+    </div>
+    <div class="player-controls">
+      <div class="player-btns">
+        <button class="player-btn" onclick="shufflePlay()" title="Shuffle">⇄</button>
+        <button class="player-btn" onclick="prevTrack()" title="Previous">⏮</button>
+        <button class="player-btn main" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+        <button class="player-btn" onclick="nextTrack()" title="Next">⏭</button>
+        <button class="player-btn" onclick="toast('🔁 Repeat on!')">⟳</button>
+      </div>
+      <div class="player-progress">
+        <span class="player-time" id="pTimeCurrent">0:00</span>
+        <div class="player-bar" onclick="seekTo(event)">
+          <div class="player-fill" id="pFill" style="width:0%"></div>
+        </div>
+        <span class="player-time" id="pTimeDuration">0:00</span>
+      </div>
+    </div>
+    <div class="player-vol">
+      <span class="vol-icon">🔈</span>
+      <div class="vol-bar" onclick="setVolume(event)">
+        <div class="vol-fill" id="volFill"></div>
+      </div>
+      <span class="vol-icon">🔊</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGE 3: ADS ═══════════════════ -->
+<div class="page" id="page-ads">
+  <div class="ads-hero-banner">
+    <div class="ads-hero-title">Ads & Announcements</div>
+    <div class="ads-hero-sub">Platform News · Game Drops · Events · Special Offers</div>
+  </div>
+  <div class="ads-container" id="adsContainer"></div>
+</div>
+
+<!-- ═══════════════════ PAGE 4: ABOUT ═══════════════════ -->
+<div class="page" id="page-about">
+  <canvas id="stars"></canvas>
+  <div class="about-content">
+
+    <!-- INTRO — PLANET SYSTEM -->
+    <div class="about-intro">
+      <div class="orbit-system">
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-ring orbit-ring-3"></div>
+        <div class="planet-core">🌍</div>
+        <div class="satellite sat-1" style="font-size:16px">⚔️</div>
+        <div class="satellite sat-2" style="font-size:14px">🚀</div>
+        <div class="satellite sat-3" style="font-size:18px">🎮</div>
+        <div class="satellite sat-4" style="font-size:12px">⭐</div>
+      </div>
+      <div class="about-main-title">MOURAD'S UNIVERSE</div>
+      <div class="about-tagline">Game Zone Area · Est. 2017 · Rabat, Morocco</div>
+      <div class="about-scroll-hint">
+        <span>Explore</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="about-stats">
+      <div class="about-stats-grid">
+        <div class="about-stat-item">
+          <div class="about-stat-num" data-target="50000" data-suffix="+">0</div>
+          <div class="about-stat-label">Registered Players</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="about-stat-num" data-target="120" data-suffix="M+">0</div>
+          <div class="about-stat-label">Capital (MAD)</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="about-stat-num" data-target="3" data-suffix="">0</div>
+          <div class="about-stat-label">Store Locations</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="about-stat-num" data-target="9" data-suffix=" Years">0</div>
+          <div class="about-stat-label">In Operation</div>
+        </div>
+        <div class="about-stat-item">
+          <div class="about-stat-num" data-target="50" data-suffix="+">0</div>
+          <div class="about-stat-label">Games Available</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <div class="about-story">
+      <div class="story-glass">
+        <div class="story-heading">📖 Our Story</div>
+        <p class="story-p">
+          The journey began with a simple childhood dream. <span class="hl">Mourad</span>, a passionate gamer, envisioned a dedicated space where friends could unite over their shared love for gaming. What started as an almost impossible dream fueled by patience, optimism, and boundless ambition soon became a reality. From humble beginnings organizing local server matches with friends, the vision expanded.<br><br>
+          In <span class="hl">2017</span>, the first <span class="hl">Mourad's Projects</span> company was officially launched. Through relentless hard work, the company secured major retail spaces, growing rapidly with a capital exceeding <span class="hlg">120 Million MAD</span>. Today, <span class="hl">Game Zone Area</span> is the ultimate gaming destination in Morocco — and beyond.
+        </p>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="about-timeline">
+      <div class="timeline-title">⚡ THE JOURNEY</div>
+      <div class="timeline-line" id="timeline">
+        <div class="timeline-item"><div class="timeline-dot">🌱</div><div class="timeline-year">2017</div><div class="timeline-event">Foundation of Mourad's Projects</div><div class="timeline-desc">The first server was launched from a bedroom in Rabat. 12 friends. 1 dream. The seed was planted.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">🏆</div><div class="timeline-year">2018</div><div class="timeline-event">First Official Tournament</div><div class="timeline-desc">Over 200 players competed in the inaugural GZA Championship. The community was born.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">🏪</div><div class="timeline-year">2019</div><div class="timeline-event">First Physical Store — Rabat Agdal</div><div class="timeline-desc">Game Zone Area opens its flagship at Arribat Center Mall. 500+ visitors on opening day.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">💰</div><div class="timeline-year">2020</div><div class="timeline-event">120M Capital Milestone</div><div class="timeline-desc">Despite global challenges, GZA secured major investment and crossed the 120 Million MAD mark.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">🌐</div><div class="timeline-year">2021</div><div class="timeline-event">Platform Launch — gamezonearea.ma</div><div class="timeline-desc">The digital platform went live with 10,000 users in the first month.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">📍</div><div class="timeline-year">2022</div><div class="timeline-event">Two New Locations — Hay Riad & Mohamed V</div><div class="timeline-desc">Expansion across Rabat. GZA becomes the biggest gaming brand in the capital.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">🎮</div><div class="timeline-year">2025</div><div class="timeline-event">GZA Pro League Launched</div><div class="timeline-desc">Season 1 attracts 5,000+ competitive players. Prize pool: 200,000 coins.</div></div>
+        <div class="timeline-item"><div class="timeline-dot">🚀</div><div class="timeline-year">2026</div><div class="timeline-event">Today — The Universe Expands</div><div class="timeline-desc">50,000+ members. National recognition. The journey has only just begun.</div></div>
+      </div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="about-team">
+      <div class="about-section-title">👥 The Team</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#1a3a8a,#0074e4);">👑</div>
+          <div class="team-name">Mourad Ait Taleb</div>
+          <div class="team-role">Founder & CEO</div>
+          <div class="team-desc">Visionary behind Game Zone Area. 12 years in competitive gaming. Built Morocco's #1 gaming platform from scratch.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#533483,#c060ff);">⚡</div>
+          <div class="team-name">Yassine Benali</div>
+          <div class="team-role">CTO & Platform Lead</div>
+          <div class="team-desc">Full-stack engineer & systems architect. Built the GZA digital infrastructure serving 50K+ users.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#0a3a20,#00c74b);">🎯</div>
+          <div class="team-name">Rim Chaoui</div>
+          <div class="team-role">Head of Esports</div>
+          <div class="team-desc">Former pro player. Organizes national-level tournaments. Manages the GZA Pro League with passion.</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#3a0a0a,#e03434);">🎨</div>
+          <div class="team-name">Hamza Tahiri</div>
+          <div class="team-role">Creative Director</div>
+          <div class="team-desc">Designed the GZA brand identity. Every pixel, every animation — crafted to inspire.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCATIONS -->
+    <div class="about-locations">
+      <div class="about-section-title">📍 Our Locations</div>
+      <div class="location-grid">
+        <div class="location-card">
+          <div class="location-map-area">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8750%2C33.9820%2C-6.8550%2C33.9950&layer=mapnik&marker=33.9882%2C-6.8650" loading="lazy" title="GZA Agdal Map"></iframe>
+            <div class="loc-map-pin-overlay">📍</div>
+          </div>
+          <div class="location-info">
+            <div class="location-name">GZA Agdal — Arribat Center</div>
+            <div class="location-addr">Arribat Center Mall, Agdal<br>Rabat, Morocco</div>
+            <div class="location-status"><div class="loc-dot"></div><span class="location-status-text">Open Now · 09:00–23:00</span></div>
+          </div>
+          <button class="loc-map-btn" onclick="window.open('https://www.openstreetmap.org/?mlat=33.9882&mlon=-6.8650#map=16/33.9882/-6.8650','_blank')">View on Map →</button>
+        </div>
+        <div class="location-card">
+          <div class="location-map-area">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8820%2C33.9600%2C-6.8620%2C33.9730&layer=mapnik&marker=33.9665%2C-6.8720" loading="lazy" title="GZA Hay Riad Map"></iframe>
+            <div class="loc-map-pin-overlay">📍</div>
+          </div>
+          <div class="location-info">
+            <div class="location-name">GZA Hay Riad</div>
+            <div class="location-addr">Av Annakhil / Donald Trump<br>Hay Riad, Rabat, Morocco</div>
+            <div class="location-status"><div class="loc-dot"></div><span class="location-status-text">Open Now · 10:00–23:00</span></div>
+          </div>
+          <button class="loc-map-btn" onclick="window.open('https://www.openstreetmap.org/?mlat=33.9665&mlon=-6.8720#map=16/33.9665/-6.8720','_blank')">View on Map →</button>
+        </div>
+        <div class="location-card">
+          <div class="location-map-area">
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-6.8400%2C33.9900%2C-6.8200%2C34.0030&layer=mapnik&marker=33.9966%2C-6.8310" loading="lazy" title="GZA Rabat Ville Map"></iframe>
+            <div class="loc-map-pin-overlay">📍</div>
+          </div>
+          <div class="location-info">
+            <div class="location-name">GZA Rabat Ville</div>
+            <div class="location-addr">Av Mohamed V, Centre Ville<br>Rabat, Morocco</div>
+            <div class="location-status"><div class="loc-dot"></div><span class="location-status-text">Open Now · 09:00–22:00</span></div>
+          </div>
+          <button class="loc-map-btn" onclick="window.open('https://www.openstreetmap.org/?mlat=33.9966&mlon=-6.8310#map=16/33.9966/-6.8310','_blank')">View on Map →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="about-contact">
+      <div class="about-section-title">📬 Contact Us</div>
+      <div class="contact-glass">
+        <div>
+          <div class="contact-email">📧 &nbsp;<a href="mailto:Mourad.projects@mpt.gza.ma">Mourad.projects@mpt.gza.ma</a></div>
+          <div class="contact-socials" style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="social-btn tg" href="#">✈️ Telegram</a>
+            <a class="social-btn dc" href="#">🎮 Discord</a>
+            <a class="social-btn ig" href="#">📸 Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div>
+    <div class="footer-brand">⚡ Game Zone Area</div>
+    <div class="footer-sub">@2026 Mourad's Projects inc. All rights reserved</div>
+  </div>
+  <div class="footer-links">
+    <a href="#" onclick="toast('📄 Policies')">Policies</a>
+    <a href="#" onclick="toast('🔒 Privacy')">Privacy</a>
+    <a href="#" onclick="toast('📋 Terms of Services')">Terms of Services</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════ FLOATING UI ═══════════════════ -->
+<button class="float-music-btn" id="musicBtn" onclick="toggleBgMusic()" title="Toggle Music">🎵</button>
+<button class="chat-toggle" onclick="toggleChat()" title="Live Chat">💬</button>
+<div id="chatWin" class="hidden">
+  <div class="chat-hdr" id="chatHdr">
+    <div class="chat-live-dot"></div>
+    <div class="chat-title">GLOBAL LIVE CHAT</div>
+    <div class="chat-online" id="chatOnline">🟢 1,247</div>
+    <div class="chat-ctrls">
+      <button class="chat-btn chat-btn-min" onclick="toggleMinChat()">─</button>
+      <button class="chat-btn chat-btn-cls" onclick="closeChat()">✕</button>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-inp-wrap">
+    <input class="chat-inp" id="chatInp" placeholder="Say something..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send-btn" onclick="sendChat()">➤</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// ════════════════════════════════════
+// DATA
+// ════════════════════════════════════
+const GAMES=[
+  {n:"Counter-Strike 2",g:"Tactical FPS",id:730,p:"FREE",tag:"free",desc:"The world's most iconic competitive shooter. Master each map, weapon, and strategy.",pl:428000,likes:112000,com:32100},
+  {n:"Grand Theft Auto V",g:"Open World",id:271590,p:"FREE",tag:"free",desc:"The sprawling crime saga of Los Santos. Explore, steal, and build an empire.",pl:412000,likes:104000,com:31200},
+  {n:"Elden Ring",g:"Action RPG",id:1245620,p:"$59.99",tag:"new",desc:"A dark fantasy epic born from the minds of Miyazaki and George R.R. Martin.",pl:142300,likes:96200,com:28900},
+  {n:"Red Dead Redemption 2",g:"Open World",id:1174180,p:"$29.99",tag:"sale",desc:"The most immersive open world ever — life and death in the Wild West.",pl:148200,likes:108000,com:29300},
+  {n:"Cyberpunk 2077",g:"Action RPG",id:1091500,p:"$29.99",tag:"sale",desc:"Explore the mega-city of Night City in this groundbreaking open-world RPG.",pl:89321,likes:88100,com:22100},
+  {n:"The Witcher 3",g:"Action RPG",id:292030,p:"FREE",tag:"free",desc:"The definitive RPG masterpiece. Hunt monsters and shape the fate of worlds.",pl:67200,likes:94100,com:18900},
+  {n:"God of War",g:"Action",id:1593500,p:"$29.99",tag:"sale",desc:"Kratos and Atreus battle through the brutal Norse mythological world.",pl:83400,likes:91200,com:17600},
+  {n:"Hades",g:"Rogue-like",id:1145360,p:"$24.99",tag:"new",desc:"Defy the God of the Dead in this critically acclaimed rogue-like.",pl:52100,likes:67800,com:12300},
+  {n:"Hollow Knight",g:"Metroidvania",id:367520,p:"$14.99",tag:"",desc:"Venture deep into the underground kingdom of Hallownest.",pl:41000,likes:61200,com:10800},
+  {n:"Celeste",g:"Platformer",id:504230,p:"$9.99",tag:"",desc:"A beautiful, challenging platformer about climbing a mountain and yourself.",pl:31200,likes:58300,com:9100},
+  {n:"Dead Cells",g:"Rogue-like",id:588650,p:"$24.99",tag:"",desc:"A rogue-lite action-platformer set in a sprawling interconnected world.",pl:38200,likes:54300,com:9200},
+  {n:"Dark Souls III",g:"Action RPG",id:374320,p:"$39.99",tag:"",desc:"Conquer a dying world of darkness in FromSoftware's brutal masterpiece.",pl:61200,likes:81200,com:18100},
+  {n:"Sekiro: Shadows Die Twice",g:"Action",id:814380,p:"$59.99",tag:"",desc:"A shinobi's quest for revenge through feudal Japan. Mastery is everything.",pl:48900,likes:72100,com:14200},
+  {n:"Monster Hunter: World",g:"Action RPG",id:582010,p:"$29.99",tag:"sale",desc:"Hunt giant creatures and craft powerful gear in a living ecosystem.",pl:93200,likes:84200,com:16800},
+  {n:"Stardew Valley",g:"Simulation",id:413150,p:"$14.99",tag:"",desc:"Build your farm, befriend the townsfolk, and uncover a valley's secrets.",pl:88200,likes:82400,com:16200},
+  {n:"Terraria",g:"Sandbox",id:105600,p:"FREE",tag:"free",desc:"Dig, fight, explore, and build in the ultimate 2D action-adventure world.",pl:72100,likes:73200,com:14300},
+  {n:"Destiny 2",g:"FPS",id:1085660,p:"FREE",tag:"free",desc:"A shared-world shooter with deep lore and legendary guardian builds.",pl:178400,likes:78200,com:22100},
+  {n:"Deep Rock Galactic",g:"Co-op Shooter",id:548430,p:"FREE",tag:"free",desc:"Space dwarves vs bugs. The greatest co-op shooter ever made.",pl:82100,likes:88200,com:14200},
+  {n:"Valheim",g:"Survival",id:892970,p:"$19.99",tag:"",desc:"Survive and conquer a brutal Viking purgatory. Build, explore, conquer.",pl:61000,likes:71200,com:12400},
+  {n:"It Takes Two",g:"Co-op",id:1426210,p:"$29.99",tag:"new",desc:"The most creative co-op game ever made. A journey through love and magic.",pl:42100,likes:84200,com:11200},
+  {n:"Returnal",g:"Rogue-like",id:1649240,p:"$49.99",tag:"new",desc:"An astronaut trapped in an alien time loop. Die. Learn. Ascend.",pl:28200,likes:58100,com:9800},
+  {n:"Ghost of Tsushima",g:"Action",id:2215430,p:"$49.99",tag:"new",desc:"Become the Ghost — a warrior who must use forbidden tactics to save Tsushima.",pl:73200,likes:88200,com:16200},
+  {n:"A Plague Tale: Requiem",g:"Action",id:1182900,p:"$49.99",tag:"new",desc:"Amicia and Hugo's desperate journey across a plague-ravaged land.",pl:38200,likes:68200,com:12100},
+  {n:"Star Wars Jedi: Survivor",g:"Action",id:1774580,p:"$49.99",tag:"new",desc:"Cal Kestis must survive a galaxy far more dangerous than ever before.",pl:58200,likes:76200,com:14100},
+  {n:"The Last of Us Part I",g:"Action",id:1888930,p:"$59.99",tag:"",desc:"Survive a fungal apocalypse with Joel and Ellie in this harrowing masterpiece.",pl:84200,likes:104000,com:22100},
+  {n:"Marvel's Spider-Man",g:"Action",id:1817070,p:"$49.99",tag:"",desc:"Swing through New York as Peter Parker in the ultimate Spider-Man game.",pl:94100,likes:98400,com:19200},
+  {n:"Horizon Forbidden West",g:"Action RPG",id:2420110,p:"$49.99",tag:"",desc:"Aloy journeys into uncharted frontiers beyond the known machine world.",pl:58300,likes:71200,com:13100},
+  {n:"Forza Horizon 5",g:"Racing",id:1551360,p:"$29.99",tag:"sale",desc:"Race across an open-world Mexico in the most spectacular Forza yet.",pl:88200,likes:86200,com:14200},
+  {n:"Halo Infinite",g:"FPS",id:1240440,p:"FREE",tag:"free",desc:"Master Chief returns in an expansive, open sci-fi FPS adventure.",pl:71200,likes:68200,com:12900},
+  {n:"Disco Elysium",g:"RPG",id:632470,p:"$19.99",tag:"",desc:"A groundbreaking detective RPG with unmatched storytelling depth.",pl:28100,likes:62400,com:11200},
+  {n:"Battlefield 2042",g:"FPS",id:1517290,p:"$9.99",tag:"sale",desc:"Next-level warfare across massive maps with 128-player battles.",pl:72100,likes:68200,com:14200},
+  {n:"Rainbow Six Siege",g:"Tactical FPS",id:359550,p:"FREE",tag:"free",desc:"Elite operators clash in intense close-quarters tactical combat.",pl:124300,likes:68100,com:14200},
+  {n:"Mass Effect Legendary",g:"RPG",id:1328670,p:"$29.99",tag:"",desc:"The legendary trilogy remastered — your choices shape the entire galaxy.",pl:52100,likes:74200,com:14200},
+  {n:"Rocket League",g:"Sports",id:252950,p:"FREE",tag:"free",desc:"Soccer with rocket-powered cars. Pure skill, pure adrenaline.",pl:198432,likes:75400,com:9310},
+  {n:"For Honor",g:"Fighting",id:304390,p:"FREE",tag:"free",desc:"Master brutal combat as Knight, Viking, Samurai or Wu Lin warrior.",pl:51200,likes:58200,com:10200},
+  {n:"Team Fortress 2",g:"Hero Shooter",id:440,p:"FREE",tag:"free",desc:"The classic team-based shooter with nine irreplaceable mercenaries.",pl:98200,likes:94200,com:21200},
+  {n:"Rust",g:"Survival",id:252490,p:"$19.99",tag:"",desc:"The ultimate survival game. Build, raid, and never trust anyone.",pl:88200,likes:76200,com:16200},
+  {n:"Warframe",g:"Action",id:230410,p:"FREE",tag:"free",desc:"Space ninjas wielding ancient power. Free-to-play, endlessly deep.",pl:112000,likes:78200,com:14200},
+  {n:"Fall Guys",g:"Party",id:1097150,p:"FREE",tag:"free",desc:"Stumble through colorful obstacle courses in this chaotic battle royale.",pl:143200,likes:74300,com:11400},
+  {n:"Valheim",g:"Survival",id:892970,p:"$19.99",tag:"",desc:"A Norse survival epic with friends. Build longhouses, defeat gods.",pl:61200,likes:72100,com:12200},
+  {n:"Monster Hunter Rise",g:"Action RPG",id:1446780,p:"$29.99",tag:"sale",desc:"The most accessible Monster Hunter yet, now supercharged for PC.",pl:71200,likes:74200,com:12100},
+  {n:"Far Cry 6",g:"FPS",id:1448240,p:"$19.99",tag:"sale",desc:"Ignite a revolution in Yara, a tropical paradise ruled by a tyrant.",pl:64200,likes:68200,com:12900},
+  {n:"Watch Dogs: Legion",g:"Open World",id:1283030,p:"$19.99",tag:"sale",desc:"Recruit anyone in a near-future London under authoritarian surveillance.",pl:38200,likes:52100,com:9200},
+  {n:"Immortals Fenyx Rising",g:"Action RPG",id:1286580,p:"$19.99",tag:"sale",desc:"A vibrant adventure through Greek mythology with gods and monsters.",pl:31200,likes:48200,com:8100},
+  {n:"Death Stranding",g:"Action",id:1190460,p:"$19.99",tag:"sale",desc:"Reconnect a fractured America by forging bonds across impossible terrain.",pl:38200,likes:61200,com:12100},
+  {n:"Detroit: Become Human",g:"Adventure",id:1222140,p:"$19.99",tag:"sale",desc:"Every choice you make shapes a future where androids have awakened.",pl:44200,likes:72200,com:13200},
+  {n:"Assassin's Creed Valhalla",g:"Action RPG",id:2208920,p:"$14.99",tag:"sale",desc:"Raid and conquer medieval England as Eivor, a legendary Norse warrior.",pl:87200,likes:76200,com:17200},
+  {n:"Riders Republic",g:"Sports",id:1221490,p:"$14.99",tag:"sale",desc:"Race across US national parks on bikes, skis and wingsuits.",pl:42100,likes:52200,com:8200},
+  {n:"Star Wars Jedi: Fallen Order",g:"Action",id:1172620,p:"$9.99",tag:"sale",desc:"Become a Jedi in a hostile galaxy after Order 66 nearly destroyed everything.",pl:62100,likes:72200,com:12100},
+  {n:"Sekiro: Shadows Die Twice",g:"Action",id:814380,p:"$49.99",tag:"",desc:"The hardest, most precise combat FromSoftware has ever designed.",pl:48900,likes:72100,com:14200},
+];
+
+const TRACKS=[
+  {t:"Cyber Drift",a:"DJ Kael",al:"Neon Protocol",d:"3:42",icon:"🎸",color:"#1a0832",c2:"#0f3460"},
+  {t:"Neon Strike",a:"SynthWave",al:"Voltage Gate",d:"4:11",icon:"🎹",color:"#0f2a40",c2:"#1a4a6a"},
+  {t:"Phantom Circuit",a:"ElectroPulse",al:"Binary Storm",d:"3:58",icon:"🎧",color:"#1a0a0a",c2:"#4a0a0a"},
+  {t:"Dark Horizon",a:"NightCore X",al:"Shadow Protocol",d:"5:02",icon:"🎵",color:"#0a0f20",c2:"#1a2848"},
+  {t:"Quantum Rush",a:"BeatForge",al:"Turbo Genesis",d:"3:29",icon:"🥁",color:"#0f200f",c2:"#1a4a1a"},
+  {t:"Void Protocol",a:"DJ Kael",al:"Neon Protocol",d:"4:44",icon:"🎸",color:"#20080a",c2:"#400818"},
+  {t:"Digital Storm",a:"SynthWave",al:"Voltage Gate",d:"3:55",icon:"🎹",color:"#081820",c2:"#0a2840"},
+  {t:"Hyper Loop",a:"ReactorBeat",al:"Core Override",d:"4:22",icon:"🎧",color:"#14082a",c2:"#2a0a52"},
+  {t:"Arcade Soul",a:"RetroFX",al:"Pixel Dreams",d:"3:18",icon:"🎵",color:"#1a1000",c2:"#3a2000"},
+  {t:"Binary Pulse",a:"ElectroPulse",al:"Binary Storm",d:"4:07",icon:"🥁",color:"#0a180a",c2:"#14380a"},
+  {t:"Thunder Code",a:"BeatForge",al:"Turbo Genesis",d:"5:14",icon:"🎸",color:"#200a00",c2:"#401800"},
+  {t:"Laser Siege",a:"NightCore X",al:"Shadow Protocol",d:"3:36",icon:"🎹",color:"#080a20",c2:"#101840"},
+  {t:"Omega Protocol",a:"DJ Kael",al:"Neon Protocol",d:"4:51",icon:"🎧",color:"#1a0832",c2:"#320a60"},
+  {t:"Neon Boulevard",a:"SynthWave",al:"Voltage Gate",d:"3:47",icon:"🎵",color:"#1a0010",c2:"#380020"},
+  {t:"Ghost Signal",a:"ReactorBeat",al:"Core Override",d:"4:28",icon:"🥁",color:"#001820",c2:"#003040"},
+  {t:"Zero Gravity",a:"RetroFX",al:"Pixel Dreams",d:"3:23",icon:"🎸",color:"#200818",c2:"#401030"},
+  {t:"Inferno Loop",a:"ElectroPulse",al:"Binary Storm",d:"4:59",icon:"🎹",color:"#200800",c2:"#401000"},
+  {t:"Turbo Genesis",a:"BeatForge",al:"Turbo Genesis",d:"3:41",icon:"🎧",color:"#001408",c2:"#002818"},
+  {t:"Xenon Drive",a:"NightCore X",al:"Shadow Protocol",d:"4:16",icon:"🎵",color:"#180020",c2:"#300040"},
+  {t:"Chrome District",a:"DJ Kael",al:"Neon Protocol",d:"3:52",icon:"🥁",color:"#101010",c2:"#282828"},
+  {t:"Neural Flux",a:"SynthWave",al:"Voltage Gate",d:"5:03",icon:"🎸",color:"#002010",c2:"#004020"},
+  {t:"Stargate Rush",a:"ReactorBeat",al:"Core Override",d:"3:38",icon:"🎹",color:"#001428",c2:"#002850"},
+  {t:"Mach 9",a:"RetroFX",al:"Pixel Dreams",d:"4:44",icon:"🎧",color:"#280008",c2:"#500010"},
+  {t:"Plasma Rain",a:"ElectroPulse",al:"Binary Storm",d:"3:27",icon:"🎵",color:"#0a0a28",c2:"#14144a"},
+  {t:"Core Override",a:"BeatForge",al:"Core Override",d:"4:31",icon:"🥁",color:"#201000",c2:"#402000"},
+  {t:"Sunset Protocol",a:"NightCore X",al:"Shadow Protocol",d:"3:58",icon:"🎸",color:"#28100a",c2:"#502010"},
+  {t:"Circuit Break",a:"DJ Kael",al:"Neon Protocol",d:"4:08",icon:"🎹",color:"#001020",c2:"#002040"},
+  {t:"Drift Engine",a:"SynthWave",al:"Voltage Gate",d:"3:44",icon:"🎧",color:"#200018",c2:"#400030"},
+  {t:"Aether Grid",a:"ReactorBeat",al:"Core Override",d:"5:17",icon:"🎵",color:"#001818",c2:"#003030"},
+  {t:"Ignition X",a:"RetroFX",al:"Pixel Dreams",d:"3:32",icon:"🥁",color:"#280010",c2:"#500020"},
+  {t:"Shadow Protocol",a:"ElectroPulse",al:"Binary Storm",d:"4:48",icon:"🎸",color:"#0a1028",c2:"#14204a"},
+  {t:"Voltage Gate",a:"BeatForge",al:"Turbo Genesis",d:"3:21",icon:"🎹",color:"#201808",c2:"#403010"},
+  {t:"Midnight Arena",a:"NightCore X",al:"Shadow Protocol",d:"4:34",icon:"🎧",color:"#001828",c2:"#003050"},
+  {t:"Flash Point",a:"DJ Kael",al:"Neon Protocol",d:"3:56",icon:"🎵",color:"#280800",c2:"#501000"},
+  {t:"Steel Rain",a:"SynthWave",al:"Voltage Gate",d:"4:12",icon:"🥁",color:"#081828",c2:"#103050"},
+  {t:"Hyper Blaze",a:"ReactorBeat",al:"Core Override",d:"3:43",icon:"🎸",color:"#180820",c2:"#301040"},
+  {t:"Ion Surge",a:"RetroFX",al:"Pixel Dreams",d:"5:01",icon:"🎹",color:"#002808",c2:"#005010"},
+  {t:"Kraken Code",a:"ElectroPulse",al:"Binary Storm",d:"3:35",icon:"🎧",color:"#200a18",c2:"#401030"},
+  {t:"Warp Factor",a:"BeatForge",al:"Turbo Genesis",d:"4:26",icon:"🎵",color:"#0a2008",c2:"#144010"},
+  {t:"Final Sequence",a:"NightCore X",al:"Shadow Protocol",d:"6:14",icon:"🥁",color:"#180028",c2:"#300050"},
+];
+
+const PLAYLISTS=[
+  {name:"Battle Zone",icon:"⚔️",c1:"#1a0832",c2:"#0f3460",count:12},
+  {name:"Chill Dungeon",icon:"🌙",c1:"#0a1a2a",c2:"#1a3a4a",count:8},
+  {name:"Cyber Race",icon:"🚀",c1:"#0f200f",c2:"#1a4020",count:10},
+  {name:"Boss Fight",icon:"🔥",c1:"#280800",c2:"#501000",count:9},
+  {name:"Epic Moments",icon:"✨",c1:"#200028",c2:"#400050",count:11},
+  {name:"Speed Run",icon:"⚡",c1:"#1a1000",c2:"#3a2000",count:7},
+  {name:"Night Mission",icon:"🌌",c1:"#080820",c2:"#101840",count:10},
+  {name:"Victory Lap",icon:"🏆",c1:"#1a1a00",c2:"#343400",count:6},
+];
+
+const ADS_DATA=[
+  {title:"GTA 6 — Game Zone Area Launch Night",text:"Rockstar has confirmed the release. All 3 GZA locations will host exclusive midnight launch events. Secure your spot before registrations close.",tag:"hot",tagLabel:"🔥 BREAKING",game:GAMES[1],time:"2 hours ago",likes:4821,comments:312,shares:892},
+  {title:"Elden Ring: Shadow of the Erdtree",text:"The most anticipated DLC arrives. Pre-order exclusive GZA in-store bonus coins included. The Lands Between expand beyond imagination.",tag:"new",tagLabel:"🆕 NEW DLC",game:GAMES[2],time:"5 hours ago",likes:3210,comments:284,shares:721},
+  {title:"GZA Pro League Season 3 — Registration Open",text:"50,000 coin prize pool. Compete in CS2, Valorant, Apex, and Fortnite. Morocco's biggest esports event returns. Register at all 3 locations.",tag:"event",tagLabel:"🏆 PRO LEAGUE",game:GAMES[16],time:"1 day ago",likes:2180,comments:192,shares:548},
+  {title:"Cyberpunk 2077 Free Weekend at GZA",text:"Experience Phantom Liberty free this weekend. Dedicated ultra-wide screens at all GZA stores. Book your session online.",tag:"hot",tagLabel:"🎮 FREE WEEKEND",game:GAMES[4],time:"1 day ago",likes:1892,comments:147,shares:412},
+  {title:"VR Zone Now Open — Arribat Center",text:"Full-body haptic suits. Room-scale VR. The future of gaming is here at GZA Agdal. Booking available at the store or online.",tag:"new",tagLabel:"🥽 VR ZONE",game:GAMES[20],time:"2 days ago",likes:3421,comments:218,shares:634},
+  {title:"Counter-Strike 2 — GZA Exclusive Skin",text:"Complete 10 ranked matches this week at GZA to unlock the exclusive 'Neon Agdal' AK-47 skin. GZA members only.",tag:"hot",tagLabel:"🔫 EXCLUSIVE DROP",game:GAMES[0],time:"3 days ago",likes:5821,comments:489,shares:1124},
+  {title:"Monster Hunter: World — GZA Co-op Nights",text:"Every Friday 20:00–00:00, bring a team of 4 and hunt together. Top hunters win GZA coins. Food and drinks included.",tag:"event",tagLabel:"⚔️ WEEKLY EVENT",game:GAMES[13],time:"4 days ago",likes:2182,comments:164,shares:421},
+  {title:"🪙 20 Free Coins — Weekly Login Reward",text:"Every registered GZA member gets 20 coins this week just for logging in. Redeem at any store or online for game access, tournament entry, and merch.",tag:"new",tagLabel:"🎁 REWARD",game:GAMES[33],time:"5 days ago",likes:7421,comments:621,shares:1841},
+];
+
+const CHAT_MSGS=[
+  {u:"Aymane",c:"cu-1",t:"I wanna play now 🎮"},
+  {u:"Hamza",c:"cu-2",t:"Who's in competition? 🏆"},
+  {u:"System Ads",c:"cu-ad",t:"🔥 GTA 6 is coming — pre-register at GZA!"},
+  {u:"Youssef",c:"cu-3",t:"wa drari chkoun msaali nl3bo?"},
+  {u:"Ilyass",c:"cu-4",t:"@Youssef ana waajed a khouya invitiné 👊"},
+  {u:"Mehdi",c:"cu-1",t:"lag bezaaaf lyouma 😤"},
+  {u:"Sara",c:"cu-5",t:"@Mehdi 3ndk trépondi m3tal HHHH 😂"},
+  {u:"Amine",c:"cu-2",t:"chkoun yji 1v1? 🎯"},
+  {u:"System",c:"cu-sys",t:"🪙 20 coins awarded to every user today!"},
+  {u:"System Ads",c:"cu-ad",t:"📦 New game releases available — check store!"},
+  {u:"Karim",c:"cu-3",t:"GTA 6 wakha ndiru tournament first day?"},
+  {u:"Nadia",c:"cu-4",t:"Just hit Diamond rank! 💎 First time"},
+  {u:"Omar",c:"cu-5",t:"@Nadia congrats benti 🙌🔥"},
+  {u:"Zakaria",c:"cu-1",t:"valorant server down again smh"},
+  {u:"System",c:"cu-sys",t:"🏆 Weekend Tournament starts in 2 hours!"},
+  {u:"Hassan",c:"cu-2",t:"@Zakaria kayn update kbir jdid"},
+  {u:"Rim",c:"cu-3",t:"fortnite chapter 5 is actually fire 🔥"},
+  {u:"Bilal",c:"cu-4",t:"chkoun 3ndo PS5 ydwez m3aya?"},
+  {u:"Yousra",c:"cu-5",t:"Apex update dropped new legend 👀"},
+  {u:"Tarik",c:"cu-1",t:"w3r game hadi, mort 47 times 💀"},
+  {u:"Layla",c:"cu-2",t:"@Tarik skill issue tbh HHHH"},
+  {u:"Mouad",c:"cu-3",t:"GZA store Agdal is 🔥🔥🔥 visited yesterday"},
+  {u:"System",c:"cu-sys",t:"🌍 500 new players joined today! Welcome!"},
+  {u:"Rachid",c:"cu-4",t:"anyone got spare CS2 skin codes?"},
+  {u:"Hind",c:"cu-5",t:"League patch notes are insane this time"},
+  {u:"System Ads",c:"cu-ad",t:"🥽 VR Zone now open at Arribat Center GZA!"},
+  {u:"Samir",c:"cu-1",t:"makansh w3r bghiti l3b wl3b HHHH"},
+  {u:"Noura",c:"cu-2",t:"@Samir accurate 😭😭"},
+  {u:"Amir",c:"cu-3",t:"Elden Ring DLC bestaria 100% worthy"},
+  {u:"Ziad",c:"cu-4",t:"chkoun kayen f Warzone lobby?"},
+  {u:"Ghita",c:"cu-5",t:"just got MVP 3 games in a row 😎"},
+  {u:"Issam",c:"cu-1",t:"@Ghita carry season 💪"},
+  {u:"System",c:"cu-sys",t:"🔔 Server maintenance 00:00–02:00 tonight"},
+  {u:"Reda",c:"cu-2",t:"ranked grind until 3am lfajr HHHH"},
+  {u:"Maryam",c:"cu-3",t:"@Reda sleep is important bro 😂😂"},
+  {u:"Younes",c:"cu-4",t:"GZA best gaming spot in Rabat wallah 💯"},
+  {u:"System Ads",c:"cu-ad",t:"🏅 GZA Pro League Season 3 — Register now!"},
+  {u:"Anas",c:"cu-5",t:"dima kayen live tournaments hna 🔥"},
+  {u:"Rania",c:"cu-1",t:"music zone is a vibe tbh 🎵"},
+  {u:"Hakim",c:"cu-2",t:"@Rania on God 🎧🔥"},
+  {u:"System",c:"cu-sys",t:"✅ Anti-cheat system v3.1 deployed!"},
+  {u:"Widad",c:"cu-3",t:"GGWP everyone in last match 🤝"},
+  {u:"Nassim",c:"cu-4",t:"who wants squad up for Apex?"},
+  {u:"Douaa",c:"cu-5",t:"@Nassim ana hna! invite m3ak 👊"},
+  {u:"Othmane",c:"cu-1",t:"Minecraft build competition this Friday 🏗️"},
+  {u:"System Ads",c:"cu-ad",t:"⚔️ Exclusive GZA merch available now at all stores!"},
+  {u:"Kenza",c:"cu-2",t:"5 jeux w 5 loses hhhh worst day ever 😭"},
+  {u:"Amine",c:"cu-3",t:"@Kenza demain ndir revenge w nkasbo 💪💪"},
+  {u:"System",c:"cu-sys",t:"🚀 Platform v3.2 update live! Check changelog."},
+  {u:"Youssra",c:"cu-4",t:"the vibe in this chat is immaculate 😌"},
+  {u:"Brahim",c:"cu-5",t:"GZA community = family 🤝🔥 always"},
+  {u:"System",c:"cu-sys",t:"💜 Thank you 50,000 registered players!"},
+  {u:"Walid",c:"cu-1",t:"GZA Mohamed V store is open gm everyone 🌅"},
+  {u:"Hamid",c:"cu-2",t:"valorant ranked reset again omg"},
+  {u:"Malak",c:"cu-3",t:"@Hamid back to iron we go hhhh 😭"},
+  {u:"System Ads",c:"cu-ad",t:"🎯 Weekly challenge: 10 wins = 500 coins!"},
+  {u:"Walid",c:"cu-4",t:"let's gooo new patch 🔥"},
+  {u:"System",c:"cu-sys",t:"🌙 Good night — 3,421 players still active!"},
+  {u:"Farid",c:"cu-5",t:"one more game and i sleep swear"},
+  {u:"System",c:"cu-sys",t:"⭐ Rate your GZA experience today!"},
+];
+
+// ════════════════════════════════════
+// NAV
+// ════════════════════════════════════
+let currentPage='home';
+function nav(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.hdr-nav a').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('n-'+p).classList.add('active');
+  currentPage=p;
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='about')initAbout();
+  // Show/hide player
+  document.getElementById('amPlayer').style.display=p==='music'?'flex':'none';
+}
+
+// ════════════════════════════════════
+// JOYSTICK
+// ════════════════════════════════════
+let jsState=0; // 0=wireless, 1=cable, 2=off
+function toggleJS(){
+  jsState=(jsState+1)%3;
+  const dot=document.getElementById('jsDot');
+  const lbl=document.getElementById('jsLabel');
+  if(jsState===0){dot.className='js-dot';lbl.textContent='Connected · Wireless';}
+  else if(jsState===1){dot.className='js-dot';lbl.textContent='Connected · Cable';}
+  else{dot.className='js-dot off';lbl.textContent='Disconnected';}
+  toast(['📶 Wireless Connected','🔌 Cable Connected','❌ Disconnected'][jsState]);
+}
+
+// ════════════════════════════════════
+// TOAST
+// ════════════════════════════════════
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400);
+}
+
+// ════════════════════════════════════
+// RENDER HOME
+// ════════════════════════════════════
+function fmtN(n){
+  if(n>=1000000)return (n/1000000).toFixed(1)+'M';
+  if(n>=1000)return (n/1000).toFixed(1)+'K';
+  return n;
+}
+function steamImg(id){
+  return `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/library_600x900.jpg`;
+}
+function gameCard(g,i){
+  const img=g.id?steamImg(g.id):`https://picsum.photos/seed/${encodeURIComponent(g.n)}/300/400`;
+  const badge=g.tag?`<div class="eg-card-badge ${g.tag==='free'?'':g.tag==='sale'?'sale':'new'}">${g.tag==='free'?'FREE':g.tag==='sale'?'SALE':'NEW'}</div>`:'';
+  return `<div class="eg-card" style="animation:fade-card .4s ease ${(i%8)*.05}s both">
+    <div class="eg-card-img-wrap">
+      <img class="eg-card-img" src="${img}" alt="${g.n}" loading="lazy"
+        onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#1a1a2e,#16213e)'">
+      ${badge}
+      <div class="eg-card-hover-overlay">
+        <div class="eg-card-hover-desc">${g.desc}</div>
+        <div class="eg-card-hover-stats">
+          <div class="eg-card-hover-stat">👥 ${fmtN(g.pl)}</div>
+          <div class="eg-card-hover-stat">👍 ${fmtN(g.likes)}</div>
+          <div class="eg-card-hover-stat">💬 ${fmtN(g.com)}</div>
+        </div>
+        <div class="eg-card-hover-actions">
+          <button class="eg-btn-get" onclick="event.stopPropagation();toast('🎮 Launching ${g.n}...')">
+            ${g.p==='FREE'||g.tag==='free'?'GET FREE':'GET'}
+          </button>
+          <button class="eg-btn-save" onclick="event.stopPropagation();toast('💙 Saved!')">♡</button>
+        </div>
+      </div>
+    </div>
+    <div class="eg-card-info">
+      <div class="eg-card-name">${g.n}</div>
+      <div class="eg-card-price">
+        ${g.p==='FREE'||g.tag==='free'?'<span class="free">FREE</span>':
+          g.tag==='sale'?`<span class="sale-price">${g.p}</span>`:g.p}
+      </div>
+    </div>
+  </div>`;
+}
+function freeCard(g){
+  const img=g.id?steamImg(g.id):`https://picsum.photos/seed/${encodeURIComponent(g.n)}/80/106`;
+  return `<div class="eg-free-card" onclick="toast('🎮 Getting ${g.n}...')">
+    <img class="eg-free-card-img" src="${img}" alt="${g.n}" loading="lazy"
+      onerror="this.style.background='#2a2a2a';this.removeAttribute('src')">
+    <div class="eg-free-card-info">
+      <div class="eg-free-card-name">${g.n}</div>
+      <div class="eg-free-card-genre">${g.g}</div>
+      <div class="eg-free-card-badge">FREE NOW</div>
+    </div>
+  </div>`;
+}
+
+function renderHome(){
+  const free=GAMES.filter(g=>g.tag==='free');
+  const sellers=GAMES.slice(0,25);
+  const newRel=GAMES.slice(25);
+  document.getElementById('freeGamesRow').innerHTML=free.slice(0,4).map(freeCard).join('');
+  document.getElementById('topSellersGrid').innerHTML=sellers.map((g,i)=>gameCard(g,i)).join('');
+  document.getElementById('newReleasesGrid').innerHTML=newRel.map((g,i)=>gameCard(g,i)).join('');
+  // Hero dots
+  const heroGames=[GAMES[2],GAMES[3],GAMES[6],GAMES[24]];
+  document.getElementById('heroDots').innerHTML=heroGames.map((_,i)=>`<div class="hero-dot ${i===0?'active':''}" onclick="setHero(${i})"></div>`).join('');
+  // Live count
+  updateLiveCount();
+}
+
+let heroIdx=0;
+const heroGames=[GAMES[2],GAMES[3],GAMES[6],GAMES[24]];
+function setHero(i){
+  heroIdx=i;
+  const g=heroGames[i];
+  const img=document.getElementById('heroImg');
+  img.src=g.id?`https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id}/capsule_616x353.jpg`:
+    `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.id||g.id}/header.jpg`;
+  document.getElementById('heroTitle').textContent=g.n.toUpperCase();
+  document.getElementById('heroDesc').textContent=g.desc;
+  document.getElementById('heroTag').textContent=g.tag==='free'?'✦ FEATURED — FREE THIS WEEK':
+    g.tag==='sale'?'✦ FEATURED — ON SALE':'✦ FEATURED GAME';
+  document.querySelectorAll('.hero-dot').forEach((d,di)=>d.classList.toggle('active',di===i));
+}
+setInterval(()=>setHero((heroIdx+1)%heroGames.length),5000);
+
+function updateLiveCount(){
+  const el=document.getElementById('liveCount');
+  if(!el)return;
+  let n=47832;
+  setInterval(()=>{
+    n+=Math.floor(Math.random()*200)-100;
+    if(n<10000)n=47000;
+    el.textContent=`🟢 ${n.toLocaleString()} players online`;
+  },3000);
+  el.textContent=`🟢 ${n.toLocaleString()} players online`;
+}
+
+// CSS animation
+const style=document.createElement('style');
+style.textContent=`
+@keyframes fade-card{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+`;
+document.head.appendChild(style);
+
+// ════════════════════════════════════
+// RENDER MUSIC
+// ════════════════════════════════════
+let currentTrackIdx=-1,isPlaying=false,progressTimer=null,progressPct=0,liked=new Set();
+
+function renderMusic(){
+  // Albums
+  document.getElementById('amAlbums').innerHTML=PLAYLISTS.map((p,i)=>`
+    <div class="am-album-card" onclick="playTrackFromPlaylist(${i})">
+      <div class="am-album-art" style="background:linear-gradient(135deg,${p.c1},${p.c2});">${p.icon}</div>
+      <div class="am-album-name">${p.name}</div>
+      <div class="am-album-artist">${p.count} songs · GZA Music</div>
+    </div>
+  `).join('');
+  // Tracklist
+  renderTracklist();
+}
+function renderTracklist(filter){
+  const tracks=filter==='liked'?TRACKS.filter((_,i)=>liked.has(i)):TRACKS;
+  document.getElementById('amTracklist').innerHTML=tracks.map((t,i)=>
+    `<div class="am-track ${currentTrackIdx===i?'playing':''}" onclick="playTrackIdx(${i})" id="track-row-${i}">
+      <div class="am-track-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="am-track-info">
+        <div class="am-track-art" style="background:linear-gradient(135deg,${t.color},${t.c2})">${t.icon}</div>
+        <div>
+          <div class="am-track-name">${t.t}</div>
+          <div class="am-track-artist">${t.a}</div>
+        </div>
+      </div>
+      <div class="am-track-album">${t.al}</div>
+      <div class="am-track-dur">${t.d}</div>
+      <div class="am-track-like ${liked.has(i)?'liked':''}" onclick="event.stopPropagation();toggleLike(${i})" id="like-${i}">
+        ${liked.has(i)?'❤️':'♡'}
+      </div>
+    </div>`
+  ).join('');
+}
+function amFilter(f){
+  document.querySelectorAll('.am-sidebar-item').forEach(el=>el.classList.remove('active'));
+  event.target.classList.add('active');
+  renderTracklist(f);
+}
+function playTrackIdx(i){
+  currentTrackIdx=i;isPlaying=true;progressPct=0;
+  const t=TRACKS[i];
+  document.getElementById('playerArt').style.background=`linear-gradient(135deg,${t.color},${t.c2})`;
+  document.getElementById('playerArt').textContent=t.icon;
+  document.getElementById('playerName').textContent=t.t;
+  document.getElementById('playerArtist').textContent=t.a+' · '+t.al;
+  document.getElementById('playPauseBtn').textContent='⏸';
+  document.getElementById('pFill').style.width='0%';
+  // update bg
+  const dur=parseDur(t.d);
+  document.getElementById('pTimeDuration').textContent=t.d;
+  document.getElementById('pTimeCurrent').textContent='0:00';
+  startProgress(dur);
+  renderTracklist();
+  // play audio
+  playWebAudio(i);
+}
+function parseDur(d){const[m,s]=d.split(':').map(Number);return m*60+s;}
+function formatSec(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+let elapsed=0;
+function startProgress(dur){
+  clearInterval(progressTimer);elapsed=0;
+  progressTimer=setInterval(()=>{
+    if(!isPlaying)return;
+    elapsed++;
+    progressPct=(elapsed/dur)*100;
+    if(progressPct>=100){nextTrack();return;}
+    document.getElementById('pFill').style.width=progressPct+'%';
+    document.getElementById('pTimeCurrent').textContent=formatSec(elapsed);
+  },1000);
+}
+function togglePlayPause(){
+  isPlaying=!isPlaying;
+  document.getElementById('playPauseBtn').textContent=isPlaying?'⏸':'▶';
+  if(isPlaying&&currentTrackIdx===-1)playTrackIdx(0);
+  if(audioCtx){isPlaying?audioCtx.resume():audioCtx.suspend();}
+}
+function nextTrack(){playTrackIdx((currentTrackIdx+1)%TRACKS.length);}
+function prevTrack(){playTrackIdx((currentTrackIdx-1+TRACKS.length)%TRACKS.length);}
+function shufflePlay(){playTrackIdx(Math.floor(Math.random()*TRACKS.length));}
+function playTrackFromPlaylist(pIdx){shufflePlay();}
+function toggleLike(i){
+  liked.has(i)?liked.delete(i):liked.add(i);
+  renderTracklist();
+  if(i===currentTrackIdx){
+    document.getElementById('playerLike').textContent=liked.has(i)?'❤️':'♡';
+    document.getElementById('playerLike').classList.toggle('liked',liked.has(i));
+  }
+}
+function togglePlayerLike(){if(currentTrackIdx>=0)toggleLike(currentTrackIdx);}
+function seekTo(e){
+  const bar=e.currentTarget;const rect=bar.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  const dur=parseDur(TRACKS[currentTrackIdx]?.d||'4:00');
+  elapsed=Math.floor(pct*dur);progressPct=pct*100;
+  document.getElementById('pFill').style.width=progressPct+'%';
+  document.getElementById('pTimeCurrent').textContent=formatSec(elapsed);
+}
+function setVolume(e){
+  const bar=e.currentTarget;const rect=bar.getBoundingClientRect();
+  const pct=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+  document.getElementById('volFill').style.width=(pct*100)+'%';
+  if(masterGain)masterGain.gain.value=pct*0.15;
+}
+
+// ════════════════════════════════════
+// WEB AUDIO — ENERGETIC EDM GAMING ENGINE
+// ════════════════════════════════════
+let audioCtx=null,masterGain=null,bgNodes=[],bgPlaying=false;
+let vizAnim=null;
+
+/* ---- Tone helpers ---- */
+function ensureCtx(){
+  if(!audioCtx){
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    masterGain=audioCtx.createGain();masterGain.gain.value=0.22;
+    // Compressor so nothing clips
+    const comp=audioCtx.createDynamicsCompressor();
+    comp.threshold.value=-12;comp.knee.value=10;
+    comp.ratio.value=4;comp.attack.value=0.002;comp.release.value=0.1;
+    masterGain.connect(comp);comp.connect(audioCtx.destination);
+  }
+}
+
+/* ---- Kick drum ---- */
+function synthKick(t,gain=1.0){
+  ensureCtx();
+  const o=audioCtx.createOscillator();
+  const g=audioCtx.createGain();
+  o.frequency.setValueAtTime(160,t);
+  o.frequency.exponentialRampToValueAtTime(28,t+0.18);
+  g.gain.setValueAtTime(gain,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+  o.connect(g);g.connect(masterGain);
+  o.start(t);o.stop(t+0.25);
+}
+
+/* ---- Snare ---- */
+function synthSnare(t,gain=0.55){
+  ensureCtx();
+  // Noise burst
+  const bufLen=audioCtx.sampleRate*0.15;
+  const buf=audioCtx.createBuffer(1,bufLen,audioCtx.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<bufLen;i++)data[i]=(Math.random()*2-1);
+  const noise=audioCtx.createBufferSource();
+  noise.buffer=buf;
+  const filt=audioCtx.createBiquadFilter();
+  filt.type='bandpass';filt.frequency.value=2200;filt.Q.value=0.7;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.18);
+  noise.connect(filt);filt.connect(g);g.connect(masterGain);
+  noise.start(t);noise.stop(t+0.2);
+  // Tone body
+  const o=audioCtx.createOscillator();const g2=audioCtx.createGain();
+  o.frequency.value=220;g2.gain.setValueAtTime(gain*0.4,t);g2.gain.exponentialRampToValueAtTime(0.001,t+0.08);
+  o.connect(g2);g2.connect(masterGain);o.start(t);o.stop(t+0.1);
+}
+
+/* ---- Hi-hat ---- */
+function synthHat(t,open=false,gain=0.25){
+  ensureCtx();
+  const bufLen=audioCtx.sampleRate*(open?0.18:0.04);
+  const buf=audioCtx.createBuffer(1,bufLen,audioCtx.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<bufLen;i++)data[i]=(Math.random()*2-1);
+  const noise=audioCtx.createBufferSource();noise.buffer=buf;
+  const filt=audioCtx.createBiquadFilter();filt.type='highpass';filt.frequency.value=8000;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(0.001,t+(open?0.22:0.05));
+  noise.connect(filt);filt.connect(g);g.connect(masterGain);
+  noise.start(t);noise.stop(t+(open?0.25:0.06));
+}
+
+/* ---- Clap ---- */
+function synthClap(t){
+  ensureCtx();
+  [0,0.008,0.016].forEach(d=>{
+    const bufLen=audioCtx.sampleRate*0.05;
+    const buf=audioCtx.createBuffer(1,bufLen,audioCtx.sampleRate);
+    const data=buf.getChannelData(0);for(let i=0;i<bufLen;i++)data[i]=(Math.random()*2-1);
+    const noise=audioCtx.createBufferSource();noise.buffer=buf;
+    const filt=audioCtx.createBiquadFilter();filt.type='bandpass';filt.frequency.value=1800;
+    const g=audioCtx.createGain();
+    g.gain.setValueAtTime(0.5,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.08);
+    noise.connect(filt);filt.connect(g);g.connect(masterGain);
+    noise.start(t+d);noise.stop(t+d+0.1);
+  });
+}
+
+/* ---- Sub bass + saw bass ---- */
+function makeBass(trackIdx){
+  ensureCtx();
+  const BPM=128+((trackIdx*3)%16);
+  const beat=60/BPM;
+  // Bass note patterns per track group
+  const patterns=[
+    [55,55,73.42,55,55,73.42,65.41,55],  // A1 pattern
+    [65.41,65.41,87.31,65.41,73.42,65.41,87.31,73.42],
+    [73.42,73.42,98,73.42,65.41,73.42,98,82.41],
+    [82.41,82.41,110,82.41,87.31,82.41,110,98],
+  ];
+  const pat=patterns[trackIdx%4];
+  const bassNodes=[];
+  let looping=true;
+  function schedBass(startT){
+    if(!looping)return;
+    pat.forEach((freq,i)=>{
+      const t=startT+i*beat*0.5;
+      // Sub
+      const sub=audioCtx.createOscillator();const sg=audioCtx.createGain();
+      sub.type='sine';sub.frequency.value=freq;
+      sg.gain.setValueAtTime(0.18,t);sg.gain.exponentialRampToValueAtTime(0.001,t+beat*0.45);
+      sub.connect(sg);sg.connect(masterGain);sub.start(t);sub.stop(t+beat*0.5);
+      bassNodes.push(sub);
+      // Saw layer
+      const saw=audioCtx.createOscillator();const swg=audioCtx.createGain();
+      const swf=audioCtx.createBiquadFilter();
+      saw.type='sawtooth';saw.frequency.value=freq;
+      swf.type='lowpass';swf.frequency.value=400;
+      swg.gain.setValueAtTime(0.08,t);swg.gain.exponentialRampToValueAtTime(0.001,t+beat*0.3);
+      saw.connect(swf);swf.connect(swg);swg.connect(masterGain);
+      saw.start(t);saw.stop(t+beat*0.35);
+      bassNodes.push(saw);
+    });
+    setTimeout(()=>schedBass(audioCtx.currentTime+0.05),(pat.length*beat*0.5-0.15)*1000);
+  }
+  schedBass(audioCtx.currentTime+0.05);
+  return {nodes:bassNodes,stop:()=>{looping=false;}};
+}
+
+/* ---- Lead synth arp ---- */
+function makeArp(trackIdx){
+  ensureCtx();
+  const BPM=128+((trackIdx*3)%16);
+  const beat=60/BPM;
+  const arps=[
+    [523.25,659.25,783.99,1046.50,783.99,659.25],
+    [587.33,739.99,880,1174.66,880,739.99],
+    [493.88,622.25,739.99,987.77,739.99,622.25],
+    [554.37,698.46,830.61,1108.73,830.61,698.46],
+  ];
+  const notes=arps[trackIdx%4];
+  const waveforms=['sawtooth','square','sawtooth','square'];
+  let looping=true;
+  const nodes=[];
+  function schedArp(startT){
+    if(!looping)return;
+    notes.forEach((freq,i)=>{
+      const t=startT+i*beat*0.25;
+      const o=audioCtx.createOscillator();
+      const g=audioCtx.createGain();
+      const f=audioCtx.createBiquadFilter();
+      o.type=waveforms[trackIdx%4];
+      o.frequency.value=freq;
+      f.type='bandpass';f.frequency.value=freq*1.5;f.Q.value=2;
+      g.gain.setValueAtTime(0.055,t);g.gain.exponentialRampToValueAtTime(0.001,t+beat*0.22);
+      o.connect(f);f.connect(g);g.connect(masterGain);
+      o.start(t);o.stop(t+beat*0.25);
+      nodes.push(o);
+    });
+    setTimeout(()=>schedArp(audioCtx.currentTime+0.05),(notes.length*beat*0.25-0.15)*1000);
+  }
+  schedArp(audioCtx.currentTime+0.08);
+  return {nodes,stop:()=>{looping=false;}};
+}
+
+/* ---- Drum machine ---- */
+let drumLoop=null;
+function makeDrums(trackIdx){
+  ensureCtx();
+  const BPM=128+((trackIdx*3)%16);
+  const beat=60/BPM;
+  let active=true;
+  // 16-step patterns
+  const kickPats=[[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[1,0,0,0,1,0,1,0,1,0,0,0,1,0,0,1],[1,0,0,0,1,0,0,1,1,0,0,0,1,0,1,0]];
+  const snarePats=[[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]];
+  const hatPats=[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,0]];
+  const kp=kickPats[trackIdx%3];
+  const sp=snarePats[trackIdx%2];
+  const hp=hatPats[trackIdx%2];
+  function schedBar(startT){
+    if(!active)return;
+    const step=beat*0.25;
+    for(let i=0;i<16;i++){
+      const t=startT+i*step;
+      if(kp[i])synthKick(t,0.9+Math.random()*.1);
+      if(sp[i])synthSnare(t);
+      if(sp[i]&&i%4===0)synthClap(t+0.01);
+      if(hp[i])synthHat(t,i%8===4,0.2+Math.random()*.05);
+    }
+    setTimeout(()=>schedBar(audioCtx.currentTime+0.05),(16*step-0.15)*1000);
+  }
+  schedBar(audioCtx.currentTime+0.02);
+  return {stop:()=>{active=false;}};
+}
+
+/* ---- Chord pad ---- */
+function makeChordPad(trackIdx){
+  ensureCtx();
+  const chords=[[261.63,329.63,392,493.88],[293.66,369.99,440,554.37],[246.94,311.13,369.99,493.88],[277.18,349.23,415.30,523.25]];
+  const chord=chords[trackIdx%4];
+  const padNodes=[];
+  chord.forEach(freq=>{
+    const o=audioCtx.createOscillator();
+    const g=audioCtx.createGain();
+    const filt=audioCtx.createBiquadFilter();
+    o.type='sine';o.frequency.value=freq/2;// octave down for warmth
+    filt.type='lowpass';filt.frequency.value=900;
+    g.gain.value=0.04;
+    o.connect(filt);filt.connect(g);g.connect(masterGain);
+    o.start();padNodes.push(o);
+  });
+  return {nodes:padNodes,stop:()=>padNodes.forEach(n=>{try{n.stop();}catch(e){}})};
+}
+
+/* ---- VISUALIZER on the float button ---- */
+let vizCanvas=null,vizCtx=null,analyser=null;
+function buildVisualizer(){
+  if(!audioCtx)return;
+  if(!vizCanvas){
+    vizCanvas=document.createElement('canvas');
+    vizCanvas.width=52;vizCanvas.height=52;
+    vizCanvas.style.cssText='position:absolute;top:0;left:0;border-radius:50%;pointer-events:none;';
+    document.getElementById('musicBtn').style.position='relative';
+    document.getElementById('musicBtn').appendChild(vizCanvas);
+    vizCtx=vizCanvas.getContext('2d');
+  }
+  if(!analyser){
+    analyser=audioCtx.createAnalyser();analyser.fftSize=64;
+    masterGain.connect(analyser);
+  }
+  const buf=new Uint8Array(analyser.frequencyBinCount);
+  function drawViz(){
+    if(!bgPlaying){vizCtx.clearRect(0,0,52,52);vizAnim=requestAnimationFrame(drawViz);return;}
+    analyser.getByteFrequencyData(buf);
+    vizCtx.clearRect(0,0,52,52);
+    const bars=8;const sliceW=52/bars;
+    for(let i=0;i<bars;i++){
+      const v=buf[i*2]/255;
+      const h=v*24;
+      const hue=180+i*20;
+      vizCtx.fillStyle=`hsla(${hue},100%,60%,0.7)`;
+      vizCtx.fillRect(i*sliceW+1,52-h,sliceW-2,h);
+    }
+    vizAnim=requestAnimationFrame(drawViz);
+  }
+  drawViz();
+}
+
+/* ---- Active music parts ---- */
+let activeParts=[];
+function playWebAudio(trackIdx){
+  ensureCtx();
+  // Stop previous
+  activeParts.forEach(p=>p.stop&&p.stop());
+  bgNodes.forEach(n=>{try{n.stop();}catch(e){}});
+  bgNodes=[];activeParts=[];
+  const drums=makeDrums(trackIdx);
+  const bass=makeBass(trackIdx);
+  const arp=makeArp(trackIdx);
+  const pad=makeChordPad(trackIdx);
+  activeParts=[drums,bass,arp,pad];
+  bgPlaying=true;
+  buildVisualizer();
+  isPlaying=true;
+}
+
+function toggleBgMusic(){
+  const btn=document.getElementById('musicBtn');
+  if(!audioCtx||!bgPlaying){
+    ensureCtx();
+    playWebAudio(currentTrackIdx>=0?currentTrackIdx:Math.floor(Math.random()*TRACKS.length));
+    bgPlaying=true;
+    audioCtx.resume();
+  } else if(bgPlaying){
+    audioCtx.suspend();bgPlaying=false;
+    activeParts.forEach(p=>p.stop&&p.stop());
+    activeParts=[];
+  }
+  btn.classList.toggle('on',bgPlaying);
+  btn.querySelector('span')?btn.querySelector('span').textContent=(bgPlaying?'🔊':'🎵'):null;
+  btn.textContent=bgPlaying?'🔊':'🎵';
+  toast(bgPlaying?'🎵 Gaming music ON — feel the beat!':'🔇 Music paused');
+}
+
+// ════════════════════════════════════
+// RENDER ADS
+// ════════════════════════════════════
+function renderAds(){
+  document.getElementById('adsContainer').innerHTML=ADS_DATA.map((ad,i)=>`
+    <div class="ad-post" style="animation:fade-card .5s ease ${i*.1}s both">
+      <div class="ad-post-header">
+        <div class="ad-post-avatar" style="background:${['#1a0832','#0a1f0a','#1a0a00','#001428'][i%4]}">
+          ${['🎮','🏆','📢','⚔️','🥽','🔫','👾','🎁'][i]}
+        </div>
+        <div>
+          <div class="ad-post-author">Game Zone Area</div>
+          <div class="ad-post-time">${ad.time}</div>
+        </div>
+        <span class="ad-tag-chip ${['chip-hot','chip-new','chip-event','chip-info'][i%4]}">${ad.tagLabel}</span>
+      </div>
+      ${ad.game
+        ?`<img class="ad-post-media" src="${steamImg(ad.game.id)}" alt="${ad.game.n}" loading="lazy"
+            onerror="this.style.background='linear-gradient(135deg,#1a1a2e,#16213e)';this.removeAttribute('src')">`
+        :`<div class="ad-post-media" style="display:flex;align-items:center;justify-content:center;font-size:64px;">
+            ${'⚡🏆🎮🥽'[i%4]}</div>`}
+      <div class="ad-post-body">
+        <div class="ad-post-title">${ad.title}</div>
+        <div class="ad-post-text">${ad.text}</div>
+      </div>
+      <div class="ad-post-actions">
+        <button class="ad-action" id="adlike-${i}" onclick="adLike(this,${ad.likes})">👍 ${fmtN(ad.likes)}</button>
+        <button class="ad-action" onclick="toast('💬 Comments...')">💬 ${fmtN(ad.comments)}</button>
+        <button class="ad-action" onclick="toast('🔗 Link copied!')">🔗 Share</button>
+      </div>
+    </div>
+  `).join('');
+}
+function adLike(btn,orig){
+  btn.classList.toggle('liked');
+  const n=btn.classList.contains('liked')?orig+1:orig;
+  btn.innerHTML=`👍 ${fmtN(n)}`;
+}
+
+// ════════════════════════════════════
+// CHAT
+// ════════════════════════════════════
+let chatOpen=false,chatMin=false,chatIdx=0;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatWin').classList.toggle('hidden',!chatOpen);
+  if(chatOpen&&chatIdx===0){
+    for(let i=0;i<10;i++)appendMsg(CHAT_MSGS[i]);
+    chatIdx=10;
+  }
+}
+function closeChat(){chatOpen=false;document.getElementById('chatWin').classList.add('hidden');}
+function toggleMinChat(){chatMin=!chatMin;document.getElementById('chatWin').classList.toggle('minimized',chatMin);}
+function appendMsg(m){
+  const c=document.getElementById('chatMsgs');
+  if(!c)return;
+  const text=m.t.replace(/@(\w+)/g,'<span class="cm-mention">@$1</span>');
+  const isSys=m.c==='cu-sys'||m.c==='cu-ad';
+  const div=document.createElement('div');
+  div.className=`cm ${isSys?m.c==='cu-sys'?'cm-sys':'cm-ad':''}`;
+  div.innerHTML=`<span class="${m.c}">${m.u}:</span> ${text}`;
+  c.appendChild(div);c.scrollTop=c.scrollHeight;
+  while(c.children.length>80)c.removeChild(c.firstChild);
+}
+function sendChat(){
+  const inp=document.getElementById('chatInp');
+  const v=inp.value.trim();if(!v)return;
+  appendMsg({u:'You',c:'cu-3',t:v});inp.value='';
+}
+setInterval(()=>{
+  if(!chatOpen)return;
+  appendMsg(CHAT_MSGS[chatIdx%CHAT_MSGS.length]);chatIdx++;
+  // update count
+  const el=document.getElementById('chatOnline');
+  if(el){const n=parseInt(el.textContent.match(/\d+/)[0]);el.textContent=`🟢 ${Math.max(1000,n+Math.floor(Math.random()*20)-10)}`;}
+},3200);
+
+// Drag
+(function(){
+  const win=document.getElementById('chatWin');
+  const hdr=document.getElementById('chatHdr');
+  let drag=false,ox=0,oy=0;
+  hdr.addEventListener('mousedown',e=>{
+    if(e.target.closest('button'))return;
+    drag=true;const r=win.getBoundingClientRect();
+    ox=e.clientX-r.left;oy=e.clientY-r.top;document.body.style.userSelect='none';
+  });
+  document.addEventListener('mousemove',e=>{
+    if(!drag)return;
+    let nx=e.clientX-ox,ny=e.clientY-oy;
+    nx=Math.max(0,Math.min(window.innerWidth-win.offsetWidth,nx));
+    ny=Math.max(0,Math.min(window.innerHeight-win.offsetHeight,ny));
+    win.style.left=nx+'px';win.style.top=ny+'px';win.style.right='auto';win.style.bottom='auto';
+  });
+  document.addEventListener('mouseup',()=>{drag=false;document.body.style.userSelect='';});
+})();
+
+// ════════════════════════════════════
+// ABOUT — STARS CANVAS + ANIMATIONS
+// ════════════════════════════════════
+let aboutInited=false;
+function initAbout(){
+  if(!aboutInited){
+    aboutInited=true;
+    initStars();
+  }
+  // Re-trigger timeline and counters each visit
+  initTimeline();
+  initCounters();
+}
+function initStars(){
+  const canvas=document.getElementById('stars');
+  const ctx=canvas.getContext('2d');
+  let W,H,stars=[];
+  function resize(){
+    W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;
+  }
+  resize();window.addEventListener('resize',resize);
+  function mkStars(){
+    stars=[];
+    for(let i=0;i<220;i++){
+      stars.push({
+        x:Math.random()*W,y:Math.random()*H,
+        r:Math.random()*1.8+.2,
+        a:Math.random(),da:Math.random()*.008+.002,
+        vx:(Math.random()-.5)*.15,vy:Math.random()*.08+.02
+      });
+    }
+  }
+  mkStars();
+  // Shooting stars
+  let shooters=[];
+  setInterval(()=>{
+    if(Math.random()<.4)shooters.push({x:Math.random()*W,y:0,vx:Math.random()*3+2,vy:Math.random()*4+3,life:1});
+  },1800);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // Stars
+    stars.forEach(s=>{
+      s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
+      s.x+=s.vx;s.y+=s.vy;
+      if(s.y>H)s.y=0;if(s.x<0)s.x=W;if(s.x>W)s.x=0;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${s.a*.8})`;ctx.fill();
+    });
+    // Shooters
+    shooters.forEach((sh,i)=>{
+      sh.x+=sh.vx;sh.y+=sh.vy;sh.life-=.02;
+      if(sh.life<=0||sh.x>W||sh.y>H){shooters.splice(i,1);return;}
+      ctx.beginPath();
+      ctx.moveTo(sh.x,sh.y);
+      ctx.lineTo(sh.x-sh.vx*8,sh.y-sh.vy*8);
+      ctx.strokeStyle=`rgba(200,230,255,${sh.life})`;
+      ctx.lineWidth=1.5;ctx.stroke();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+function initTimeline(){
+  const items=document.querySelectorAll('.timeline-item');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:.2});
+  items.forEach(el=>obs.observe(el));
+}
+function initCounters(){
+  const items=document.querySelectorAll('.about-stat-num');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting&&!e.target.dataset.done){
+        e.target.dataset.done='1';
+        const target=parseInt(e.target.dataset.target);
+        const suffix=e.target.dataset.suffix;
+        let cur=0;const steps=60;const inc=target/steps;
+        const t=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(t);}
+          e.target.textContent=Math.floor(cur).toLocaleString()+suffix;
+        },24);
+      }
+    });
+  },{threshold:.5});
+  items.forEach(el=>obs.observe(el));
+}
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+renderHome();
+renderMusic();
+renderAds();
+// Hide player initially
+document.getElementById('amPlayer').style.display='none';
+</script>
+</body>
+</html>
